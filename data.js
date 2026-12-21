@@ -18,6 +18,7 @@ window.PORTFOLIO = {
     { label: 'SDE resume', href: 'resume-sde.pdf' },
     { label: 'ML resume', href: 'resume-ml.pdf' }
   ],
+  resumePage: 'resume.html', // the readable web version; the PDFs above are the downloads
   stats: [
     { v: '3.38×', l: 'faster MoE decode vs. stock' },
     { v: '10s → 1s', l: 'P95 session-list latency at Amazon' },

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume · Bhanuja Karumuru</title>
+<meta name="description" content="Resume of Bhanuja Karumuru, software engineer in New York: backend and distributed systems, ML infrastructure and GPU kernels. Read it here or download the PDF.">
+<link rel="canonical" href="https://bhanujakarumuru.com/resume.html">
+<meta name="theme-color" content="#F8E6CC">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Resume · Bhanuja Karumuru">
+<meta property="og:description" content="Software engineer: backend and distributed systems, ML infrastructure and GPU kernels.">
+<meta property="og:url" content="https://bhanujakarumuru.com/resume.html">
+<meta property="og:image" content="https://bhanujakarumuru.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Geist+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  // same theme switch as the city: ?dark / ?light, else the saved choice, else the OS setting
+  (function () {
+    var q = location.search, s = null; try { s = localStorage.getItem('city-theme'); } catch (e) {}
+    var dark = /[?&]dark/.test(q) ? true : /[?&]light/.test(q) ? false : s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.classList.add('dark');
+  })();
+</script>
+<style>
+:root{
+  --ink:#1B1B22; --taxi:#F5C33B; --tomato:#E0533D; --paper:#FFFBF3; --muted:#59544D; --line:#E8DCC6; --chip:#F4E9D3;
+  --bg: linear-gradient(180deg,#6F8FC9 0%,#B9A6D0 34%,#F2B38F 70%,#F8E6CC 100%);
+  --bar:#FFF8EC; --btn:#FFF8EC; --shadow:#1B1B22; --mark:rgba(245,195,59,.45); --accent:#C8412C;
+  --serif:'DM Serif Display',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --mono:'Geist Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+html.dark{
+  --ink:#F1EBDF; --paper:#17181F; --muted:#B3AC9F; --line:#33343F; --chip:#272834;
+  --bg: radial-gradient(120% 80% at 80% 0%,#3A2F5C 0%,#26234A 40%,#1C1B33 75%);
+  --bar:#17181F; --btn:#17181F; --shadow:#F5C33B; --mark:rgba(245,195,59,.22); --accent:#F5C33B;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{min-height:100vh;background:var(--bg) fixed;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:14px 28px;
+  background:color-mix(in srgb,var(--bar) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+.back{font:600 12px var(--mono);text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:8px 2px}
+.back:hover{color:var(--accent)}
+.back .who{font:400 18px var(--serif);letter-spacing:0}
+.back .sep{opacity:.4}
+.sp{flex:1}
+.seg{display:inline-flex;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--shadow);background:var(--btn)}
+.seg button{all:unset;cursor:pointer;font:600 12px var(--mono);padding:9px 14px;transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--taxi);color:#1B1B22}
+.seg button+button{border-left:2px solid var(--ink)}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:600 12px var(--mono);padding:9px 14px;
+  border:2px solid var(--ink);box-shadow:3px 3px 0 var(--shadow);background:var(--btn);transition:transform .12s,box-shadow .12s,background .2s}
+.btn:hover{background:var(--taxi);color:#1B1B22}
+.btn:active{transform:translate(2px,2px);box-shadow:none}
+.btn.dl{background:var(--taxi);color:#1B1B22}
+.btn.icon{padding:9px 10px}
+.btn .i-sun{display:none}
+html.dark .btn .i-sun{display:block}
+html.dark .btn .i-moon{display:none}
+.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
+
+/* ---------- layout ---------- */
+.wrap{display:grid;grid-template-columns:200px minmax(0,820px);gap:44px;justify-content:center;padding:48px 28px 96px}
+.rail{position:sticky;top:104px;align-self:start;display:flex;flex-direction:column;gap:2px}
+#railLinks{display:flex;flex-direction:column;gap:2px}
+.rail .lbl{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:10px}
+.rail a{font:500 13px var(--mono);text-decoration:none;padding:7px 12px;border-left:2px solid color-mix(in srgb,var(--ink) 25%,transparent);transition:border-color .2s,background .2s}
+.rail a:hover{border-left-color:var(--ink)}
+.rail a.on{border-left:4px solid var(--taxi);padding-left:10px;font-weight:600;background:color-mix(in srgb,var(--bar) 55%,transparent)}
+html:not(.dark) .rail{color:#1B1B22}
+
+/* ---------- the sheet ---------- */
+.sheet{background:var(--paper);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--shadow);padding:56px 64px 60px;border-radius:4px;
+  transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.sheet.swap{opacity:0;transform:translateY(8px)}
+.hd{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;padding-bottom:26px;border-bottom:2px solid var(--ink)}
+.hd h1{font:400 50px/1 var(--serif);letter-spacing:-.015em;white-space:nowrap}
+.hd h1 em{color:var(--tomato)}
+html.dark .hd h1 em{color:var(--taxi)}
+.hd .role{font:600 12.5px var(--mono);color:var(--accent);margin-top:12px;letter-spacing:.02em}
+.hd .ct{list-style:none;font:13px/1.85 var(--mono);text-align:right}
+.hd .ct a{text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.hd .ct a:hover{border-bottom-color:var(--accent)}
+
+section{padding-top:34px}
+h2{font:600 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:12px;margin-bottom:18px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.it{margin-bottom:22px}
+.it:last-child{margin-bottom:0}
+.it .r1{display:flex;justify-content:space-between;align-items:baseline;gap:18px}
+.it h3{font:400 21px/1.25 var(--serif);letter-spacing:-.005em}
+.it .when{font:12px var(--mono);color:var(--muted);white-space:nowrap}
+.it .org{font:500 14px var(--sans);color:var(--muted);margin-top:3px}
+.it .org b{color:var(--ink);font-weight:600}
+.it .note{font:italic 13.5px var(--sans);color:var(--muted);margin-top:3px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.tags span{font:11.5px var(--mono);padding:3px 8px;background:var(--chip);border-radius:4px}
+ul.b{margin:11px 0 0;padding-left:18px}
+ul.b li{font:14.5px/1.62 var(--sans);margin-bottom:6px;padding-left:4px}
+ul.b li::marker{color:var(--accent)}
+mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;font-weight:600;padding:0 1px}
+.it .lnk{display:inline-block;font:600 12px var(--mono);margin-top:9px;text-decoration:none;border-bottom:2px solid var(--taxi)}
+.it .lnk:hover{color:var(--accent)}
+.course{font:13.5px/1.6 var(--sans);color:var(--muted);margin-top:6px}
+.course b{color:var(--ink);font-weight:600}
+
+.sk{display:grid;grid-template-columns:200px 1fr;gap:10px 22px;align-items:start}
+.sk dt{font:600 13.5px/1.5 var(--sans);padding-top:3px}
+.sk dd{display:flex;flex-wrap:wrap;gap:6px}
+.sk dd span{font:12px var(--mono);padding:4px 9px;border:1.5px solid var(--line);border-radius:4px;background:var(--chip)}
+.pub li{list-style:none;padding:12px 0;border-top:1px dashed var(--line)}
+.pub li:first-child{border-top:0;padding-top:0}
+.pub .t{font:400 18px/1.35 var(--serif)}
+.pub .v{font:12.5px var(--mono);color:var(--muted);margin-top:4px}
+
+.foot{margin-top:40px;padding-top:18px;border-top:2px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font:12px var(--mono);color:var(--muted)}
+
+/* ---------- tablet / phone ---------- */
+@media (max-width:1100px){ .wrap{grid-template-columns:minmax(0,820px)} .rail{display:none} }
+@media (max-width:720px){
+  html{scroll-padding-top:120px}
+  .bar{flex-wrap:wrap;padding:10px 14px;gap:10px}
+  .back .who,.back .sep{display:none}
+  .seg{order:3;width:100%}
+  .seg button{flex:1;text-align:center;padding:9px 6px}
+  .btn .t{display:none}
+  .wrap{padding:22px 12px 64px}
+  .sheet{padding:28px 20px 34px;box-shadow:5px 5px 0 var(--shadow)}
+  .hd{grid-template-columns:1fr}
+  .hd h1{font-size:38px;white-space:normal}
+  .hd .ct{text-align:left;font-size:12.5px}
+  .it .r1{flex-direction:column;gap:2px}
+  .it h3{font-size:19px}
+  ul.b li{font-size:14px}
+  .sk{grid-template-columns:1fr;gap:6px}
+  .sk dd{margin-bottom:12px}
+}
+
+/* ---------- print: plain ink on white ---------- */
+@media print{
+  body{background:#fff}
+  .bar,.rail,.foot{display:none}
+  .wrap{display:block;padding:0}
+  .sheet{border:0;box-shadow:none;padding:0}
+}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .sheet{transition:none} }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="back" href="./" id="back"><span>← back to the city</span><span class="sep">/</span><span class="who">Bhanuja Karumuru</span></a>
+  <span class="sp"></span>
+  <div class="seg" role="group" aria-label="Resume version">
+    <button type="button" data-v="sde" aria-pressed="true">SDE / backend</button>
+    <button type="button" data-v="ml" aria-pressed="false">ML / GPU</button>
+  </div>
+  <a class="btn dl" id="dl" href="resume-sde.pdf" download><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="t">Download PDF</span></a>
+  <button class="btn icon" id="theme" type="button" aria-label="Switch to night"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button>
+</header>
+
+<div class="wrap">
+  <nav class="rail" aria-label="Sections"><div class="lbl">On this page</div><div id="railLinks"></div></nav>
+  <main aria-label="Resume"><article class="sheet" id="sheet"></article></main>
+</div>
+
+<script>
+const GH = 'https://github.com/Bhanuu01/', OLD = 'https://bhanuu01.github.io/';
+const edu = (course) => [
+  { h: 'MS in Computer Engineering', org: '<b>New York University</b> · GPA 3.778', when: 'Expected May 2027', where: 'New York, USA', course },
+  { h: 'B.Tech in Electronics &amp; Communication Engineering', org: '<b>National Institute of Technology Sikkim</b>', when: 'Dec 2020 – May 2024', where: 'Sikkim, India' },
+];
+const pubs = [
+  { t: 'Fusion of Data Augmentation for Improved Dysarthria Severity Classification', v: 'Springer Journal of Signal Processing Systems · accepted 2026' },
+  { t: 'In-Domain Data Augmentation for Dysarthria Severity Classification', v: 'IEEE SPCOM 2024 · peer-reviewed international conference' },
+];
+const lsl = { h: 'Graduate Research Contributor', org: '<b>Secure Systems Lab</b>, New York University', when: 'Sep 2025 – May 2026', where: 'New York, USA',
+  b: ['Engineered kernel-level isolation and hypervisor-level privilege controls for LIND, a Linux security framework, reducing cross-VM attack surfaces in multi-tenant GPU training; implemented namespace confinement and sandboxing primitives in C.'] };
+const salesupNote = 'Promoted from Software Engineering Intern';
+
+const R = {
+  sde: {
+    role: 'software engineer · backend &amp; distributed systems',
+    pdf: 'resume-sde.pdf',
+    edu: edu('Computer Systems &amp; Architecture, Data Center &amp; Cloud Computing, MLOps, High Performance ML, GPU Programming'),
+    exp: [
+      { h: 'Software Development Engineer Intern', org: '<b>Amazon</b> · BrandHub (Selection Monitoring)', when: 'Jun – Aug 2026', where: 'Seattle, USA', b: [
+        'Owned end-to-end system design and implementation of a foundational, extensible session management layer for a production AI-agent platform, defining reusable abstractions for session lifecycle and state across workflows and agent events; built a serverless, auto-scaling backend using Java, AWS Lambda, API Gateway, and CDK to manage <mark>1M+ session records</mark>.',
+        'Reduced P95 session-list latency for heavy users from several seconds to <mark>~1s</mark> by optimizing DynamoDB access patterns with a single-table design, 3 GSIs (including a sparse index), and cursor-based pagination in place of unbounded queries; implemented asynchronous Python-based persistence to decouple session writes from the agent response path.',
+        'Built agent observability and workflow orchestration capabilities across React/TypeScript and AWS Step Functions, surfacing token consumption and per-tool latency, implementing owner-scoped session naming and search, and integrating notifications for long-running bulk workflows within 30s.'] },
+      { h: 'Software Development Engineer', org: '<b>Yellowlake Technologies</b> · SalesUp', when: 'Jul 2024 – Jul 2025', where: 'Kolkata, India', note: salesupNote, b: [
+        'Architected Python/Flask microservices and REST APIs for a high-concurrency B2B CRM platform, optimizing asynchronous task processing, database access patterns, and API request handling to increase throughput by <mark>40%</mark> and reduce P99 API latency by <mark>25%</mark>.',
+        'Engineered a production LLM-powered email campaign backend using retrieval-augmented generation (RAG), vector search, reranking, and caching to improve user engagement by <mark>25%</mark> and reduce manual campaign workload by 40%, without increasing per-email inference cost.',
+        'Containerized microservices with Docker and implemented AWS-based Jenkins CI/CD pipelines, automating build, test, and deployment workflows with built-in security controls to enable zero-downtime releases and cut release cycle time by <mark>30%</mark>.'],
+        more: [OLD + 'blog/backend-p99-latency-reduction/', 'How the P99 came down →'] },
+    ],
+    proj: [
+      { h: 'Distributed Rate Limiter', tags: ['Python', 'Redis', 'Lua', 'pytest', 'Locust'], b: [
+        'Designed and implemented a distributed rate-limiting system enforcing per-client quotas across 3 application instances using Token Bucket and Sliding Window Log algorithms; leveraged Redis-backed shared state and atomic Lua scripts to eliminate race conditions and prevent concurrent requests from exceeding configured limits.',
+        'Load-tested 500K requests with 50 concurrent clients using Locust, sustaining <mark>8K rate-limit checks/sec</mark> per instance at 2.5 ms p99 overhead with zero over-admissions; reduced burst-induced over-admission from 12% in a non-atomic read-modify-write baseline to zero.'] },
+      { h: 'Microservice-Based Task Orchestration Platform', tags: ['Python', 'Flask', 'PostgreSQL', 'Supabase', 'Docker', 'AWS EC2'], b: [
+        'Designed a distributed task-processing platform with priority-based scheduling, at-least-once delivery semantics, exponential-backoff retries with jitter, and idempotent job handlers; implemented persistent job-state transitions, audit logging to support crash recovery and prevent duplicate side effects.',
+        'Processed <mark>10,000+ jobs/day</mark> in production-style runs and load-tested to 150 jobs/sec at 1.8 s p99 enqueue-to-start latency; automatically recovered 97% of injected failures and lost <mark>zero jobs</mark> during worker-crash tests; automated deployments through GitLab CI/CD with rolling restarts.'] },
+      { h: 'Intelligent Deadline &amp; Expiry Detection System', sub: 'MLOps pipeline', tags: ['BERT', 'RoBERTa', 'Python', 'MLflow', 'Ray Tune', 'Chameleon Cloud'], b: [
+        'Fine-tuned BERT-based named entity recognition (NER) for temporal-expression extraction and a RoBERTa text classifier on CUAD legal documents; integrated inference services with Paperless-ngx and implemented a feedback-driven model improvement pipeline.',
+        'Engineered asynchronous inference queuing and queue-depth-based worker autoscaling to absorb traffic bursts; instrumented model-serving observability dashboards for inference latency, event volume, and correction rates using MLflow and Ray Tune.'],
+        more: [GH + 'Datanauts-Intelligent-Deadline-Expiry-Detection', 'Code on GitHub →'] },
+      { h: 'FusedLinearAttention', sub: 'CUDA kernels for fused QKV projection + attention on H100', tags: ['CUDA C++', 'WMMA', 'BF16', 'Tensor Cores'], b: [
+        'Co-designed a three-kernel CUDA implementation fusing QKV projection with attention, tuning thread-block tiling, bank-conflict-free shared-memory layouts, and SM occupancy; the best variant (warp-cooperative BF16 hybrid) measured 1.22× speedup at N=64 and <mark>1.41× at N=128</mark> versus PyTorch SDPA on the cuDNN/FlashAttention path.',
+        'Built an analytical HBM-traffic model projecting up to 54.6% fewer HBM reads for full fusion, plus a NumPy reference oracle and WMMA benchmark harness; profiled the fully fused variant, which underperformed the baseline, and traced the gap to Tensor Core underutilization.'],
+        more: [GH + 'Fused-Linear-Attention', 'Code on GitHub →'] },
+    ],
+    res: [lsl],
+    teach: [{ h: 'Teaching Assistant', org: '<b>New York University</b> · GPU Architecture &amp; Programming (CSCI-GA.3033), Human-Computer Interaction (CS-GY 6543)', when: 'Fall 2026' }],
+    skills: [
+      ['Languages', 'Java, Python, JavaScript, TypeScript, Go, C/C++, SQL, Bash, CUDA C++, MATLAB, HTML/CSS'],
+      ['Core CS', 'Data Structures &amp; Algorithms, Object-Oriented Design, System Design, Concurrency, Multithreading, REST API Design'],
+      ['Backend &amp; distributed', 'Microservices, Distributed Systems, DynamoDB, PostgreSQL, Redis, FastAPI, Flask, Express.js, React'],
+      ['Cloud &amp; DevOps', 'AWS (Lambda, API Gateway, DynamoDB, Step Functions, CloudWatch, S3, EC2, CDK), Docker, Kubernetes, Jenkins, CI/CD, Monitoring, Observability, Linux, Git, pytest'],
+      ['AI systems', 'LLM Agents, Amazon Bedrock AgentCore, Strands SDK, RAG, Vector Databases, PyTorch, HuggingFace, LoRA/QLoRA, MLflow, Ray Tune'],
+    ],
+  },
+  ml: {
+    role: 'ml systems · gpu kernels &amp; inference',
+    pdf: 'resume-ml.pdf',
+    edu: edu('GPU Architecture &amp; Programming, High-Performance ML, Deep Learning, Efficient AI, Computer Systems &amp; Architecture'),
+    exp: [
+      { h: 'Software Development Engineer Intern', org: '<b>Amazon</b> · ML Infrastructure', when: 'Jun – Aug 2026', where: 'Seattle, USA', b: [
+        'Architected a zero-to-one session-management system for a production LLM-powered agentic AI platform using Amazon Bedrock AgentCore and Strands SDK, enabling persistent session metadata, lifecycle management, and multi-agent workflow support across <mark>1M+ session records</mark>.',
+        'Engineered a serverless, auto-scaling backend using Java, AWS Lambda, API Gateway, DynamoDB, and AWS CDK; implemented asynchronous persistence outside the LLM response path and end-to-end integrations with agent runtimes.',
+        'Reduced P95 session-list latency from 10s+ to <mark>~1s</mark> by optimizing DynamoDB access patterns with a single-table design, 3 GSIs (including a sparse index), and cursor-based pagination in place of unbounded queries.',
+        'Developed multi-agent observability and execution controls for token usage, sub-agent activity, tool latency, and configurable token budgets; integrated CloudWatch monitoring for visibility into agent execution and long-running operations.'] },
+      { h: 'Software Development Engineer', org: '<b>Yellowlake Technologies</b> · SalesUp', when: 'Jul 2024 – Jul 2025', where: 'Kolkata, India', note: salesupNote, b: [
+        'Engineered a production LLM-powered email campaign backend using retrieval-augmented generation (RAG), vector search, reranking, and caching to improve user engagement by <mark>25%</mark> and reduce manual campaign workload by 40%, without increasing per-email inference cost.',
+        'Architected Python/Flask microservices and REST APIs for a high-concurrency B2B CRM platform serving 50+ clients, optimizing asynchronous task processing, database access patterns, and API request handling to increase throughput by <mark>40%</mark> and reduce P99 API latency by 25%.',
+        'Built a concurrent task scheduling and workflow orchestration system with background workers, priority- and domain-aware routing, atomic updates, and rate-limit-aware asynchronous processing; shipped through Docker and Jenkins CI/CD.'] },
+    ],
+    proj: [
+      { h: 'MoEHotspot', sub: 'bit-exact Triton MoE kernels for Mixtral-8x7B on H200', tags: ['Triton', 'PyTorch', 'CUDA Graphs', 'BF16'], b: [
+        'Designed a drop-in, bit-exact Triton replacement for Hugging Face’s Mixtral MoE layer with a row-count dispatcher: fused per-route kernels (1–2 rows), expert-grouped gate+up+SwiGLU and down+combine kernels on a tile-parallel grid (3–128 rows), and CUDA-graph decode.',
+        'Kept every output bit-identical by reproducing stock BF16 and SiLU rounding points and using an order-independent FP32 atomic top-2 combine; swept 1,400+ launch configs (all bitwise equal) and built an analytical H200 cost model to locate the Triton-to-stock crossover.',
+        'Profiled per-stage kernel time; replaced an O(n²) all-pairs route sort (11–13% of each call at batch 96–128) with a stable counting sort.',
+        'Cut decode time per token <mark>1.31–3.38×</mark> vs. stock (batch 1–128) and energy by <mark>12–47%</mark>, streaming expert weights at 84–85% of HBM peak (stock 42–52%); 0 of 72,640 stress cases differ in any bit, and vLLM’s fused MoE kernel takes 2–8% longer at batch 1–32.'] },
+      { h: 'FusedLinearAttention', sub: 'CUDA kernels for fused QKV projection + attention on H100', tags: ['CUDA C++', 'WMMA', 'BF16', 'Tensor Cores'], b: [
+        'Co-designed a three-kernel CUDA implementation fusing QKV projection with attention, tuning thread-block tiling, bank-conflict-free shared-memory layouts (65 KB shared memory per block, 2 resident blocks per SM), and SM occupancy; the best variant (warp-cooperative BF16 hybrid) measured 1.22× speedup at N=64 and <mark>1.41× at N=128</mark> versus PyTorch SDPA on the cuDNN/FlashAttention path.',
+        'Built an analytical HBM-traffic model projecting up to 54.6% fewer HBM reads for full fusion, plus a NumPy reference oracle and WMMA benchmark harness; profiled the fully fused variant, which underperformed the baseline, and traced the gap to Tensor Core underutilization.'],
+        more: [OLD + 'projects/fused-linear-attention/', 'Read the case study →'] },
+      { h: 'Intelligent Deadline &amp; Expiry Detection System', sub: 'MLOps pipeline', tags: ['BERT', 'RoBERTa', 'Python', 'MLflow', 'Ray Tune', 'Chameleon Cloud'], b: [
+        'Fine-tuned BERT NER for temporal expressions and a RoBERTa classifier on CUAD legal documents, served in Paperless-ngx with asynchronous inference queuing, queue-depth-based worker autoscaling, and a feedback-driven retraining loop tracked in MLflow.'],
+        more: [GH + 'Datanauts-Intelligent-Deadline-Expiry-Detection', 'Code on GitHub →'] },
+    ],
+    res: [
+      { h: 'AI/ML Infrastructure &amp; Computer Vision Researcher', org: '<b>ARC Robotics: Team Ultraviolet</b> (NYU VIP)', when: 'Jan 2026 – Present', where: 'New York, USA',
+        b: ['Contributing ML infrastructure and computer vision work to an NYU Tandon Vertically Integrated Projects team that builds ground and aerial robots for the DJI RoboMaster competition, running ML vision-detection models on a ROS-based custom Linux stack.'] },
+      lsl,
+    ],
+    teach: [{ h: 'Teaching Assistant', org: '<b>New York University</b>', when: 'Sep 2026 – Present', where: 'New York, USA',
+      b: ['GPU Architecture &amp; Programming (CSCI-GA.3033-025), Multicore Processors (CSCI-GA.3033-034), Operating Systems (CSCI-GA.2250), Human-Computer Interaction (CS-GY 6543), Important Developments in HCI (CS-GY 9223).'] }],
+    skills: [
+      ['Languages', 'Python, C/C++, CUDA C++, Java, TypeScript, Go, SQL, Bash'],
+      ['GPU &amp; inference', 'CUDA, Triton, CUDA Graphs, Mixture-of-Experts (MoE), GPU Kernel Optimization, Tensor Cores (WMMA), Mixed Precision (BF16/FP16), Shared Memory, Occupancy Optimization, GPU Profiling, Performance Benchmarking, Model Serving'],
+      ['AI/ML &amp; agents', 'PyTorch, Hugging Face Transformers, Amazon Bedrock AgentCore, Strands SDK, LLM Agents, RAG, Vector Databases, BERT, RoBERTa, PEFT (LoRA/QLoRA), MLflow, Ray Tune'],
+      ['Backend &amp; distributed', 'Microservices, REST APIs, Task Scheduling, Concurrency, DynamoDB, PostgreSQL, Redis, Flask, FastAPI'],
+      ['Cloud &amp; DevOps', 'AWS (Lambda, API Gateway, DynamoDB, Step Functions, CloudWatch, S3, EC2, CDK), Docker, Kubernetes, Jenkins, CI/CD, Git'],
+    ],
+  },
+};
+
+const item = (x) => `<div class="it">
+  <div class="r1"><h3>${x.h}${x.sub ? ` <span style="font:italic 400 16px var(--serif);color:var(--muted)">· ${x.sub}</span>` : ''}</h3>${x.when ? `<span class="when">${x.when}${x.where ? ' · ' + x.where : ''}</span>` : ''}</div>
+  ${x.org ? `<div class="org">${x.org}</div>` : ''}${x.note ? `<div class="note">${x.note}</div>` : ''}
+  ${x.course ? `<div class="course"><b>Coursework:</b> ${x.course}</div>` : ''}
+  ${x.tags ? `<div class="tags">${x.tags.map(t => `<span>${t}</span>`).join('')}</div>` : ''}
+  ${x.b ? `<ul class="b">${x.b.map(l => `<li>${l}</li>`).join('')}</ul>` : ''}
+  ${x.more ? `<a class="lnk" href="${x.more[0]}" target="_blank" rel="noopener">${x.more[1]}</a>` : ''}
+</div>`;
+
+const SECTIONS = [['exp', 'Experience'], ['proj', 'Projects'], ['res', 'Research'], ['teach', 'Teaching'], ['edu', 'Education'], ['skills', 'Skills'], ['pubs', 'Publications']];
+
+function render(v) {
+  const r = R[v];
+  const body = SECTIONS.map(([k, label]) => {
+    let inner;
+    if (k === 'skills') inner = `<dl class="sk">${r.skills.map(([a, b]) => `<dt>${a}</dt><dd>${b.split(/,\s(?![^()]*\))/).map(s => `<span>${s}</span>`).join('')}</dd>`).join('')}</dl>`;
+    else if (k === 'pubs') inner = `<ul class="pub">${pubs.map(p => `<li><div class="t">${p.t}</div><div class="v">${p.v}</div></li>`).join('')}</ul>`;
+    else inner = r[k].map(item).join('');
+    return `<section id="${k}"><h2>${label}</h2>${inner}</section>`;
+  }).join('');
+  document.getElementById('sheet').innerHTML = `
+    <div class="hd">
+      <div><h1>Bhanuja <em>Karumuru</em></h1><div class="role">// ${r.role}</div></div>
+      <ul class="ct">
+        <li>New York, NY</li>
+        <li><a href="mailto:bk3170@nyu.edu">bk3170@nyu.edu</a></li>
+        <li><a href="https://linkedin.com/in/bhanujakarumuru" target="_blank" rel="noopener">linkedin.com/in/bhanujakarumuru</a></li>
+        <li><a href="https://github.com/Bhanuu01" target="_blank" rel="noopener">github.com/Bhanuu01</a></li>
+      </ul>
+    </div>${body}
+    <div class="foot"><span>Same content as the one-page PDF, typeset in LaTeX.</span><a class="btn dl" href="${r.pdf}" download><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the PDF</a></div>`;
+  document.getElementById('railLinks').innerHTML = SECTIONS.map(([k, l]) => `<a href="#${k}" data-k="${k}">${l}</a>`).join('');
+  document.getElementById('dl').href = r.pdf;
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+  spy();
+}
+
+let io;
+function spy() {
+  io?.disconnect();
+  const links = [...document.querySelectorAll('.rail a')];
+  io = new IntersectionObserver((es) => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.dataset.k === e.target.id));
+  }), { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('.sheet section').forEach(s => io.observe(s));
+  links[0]?.classList.add('on');
+}
+
+let cur = /[?&]v=ml/.test(location.search) ? 'ml' : 'sde';
+render(cur);
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.v === cur) return;
+  cur = b.dataset.v;
+  const s = document.getElementById('sheet');
+  s.classList.add('swap');
+  setTimeout(() => { render(cur); s.classList.remove('swap'); history.replaceState(null, '', cur === 'ml' ? '?v=ml' : location.pathname); }, 220);
+}));
+const themeBtn = document.getElementById('theme');
+const syncTheme = () => { const d = document.documentElement.classList.contains('dark'); themeBtn.setAttribute('aria-label', d ? 'Switch to day' : 'Switch to night'); themeBtn.setAttribute('aria-pressed', String(d)); };
+syncTheme();
+themeBtn.addEventListener('click', () => {
+  const d = document.documentElement.classList.toggle('dark');
+  try { localStorage.setItem('city-theme', d ? 'dark' : 'light'); } catch (e) {}
+  syncTheme();
+});
+// "back to the city": go back in history when we came from the city, so the browser can restore it instead of rebuilding it
+document.getElementById('back').addEventListener('click', (e) => {
+  try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (err) {}
+});
+</script>
+</body>
+</html>

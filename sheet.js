@@ -74,7 +74,7 @@
     contact: () => ({ tag: '// say hello', h: 'Contact', html: `<p style="margin-bottom:14px">${D.status}. Open to SDE, ML infrastructure and GPU / inference roles.</p>
       <button class="btn" data-copy="${D.contact.email}">✉ ${D.contact.email} <span class="muted">copy</span></button>
       <a class="btn" href="mailto:${D.contact.email}">Send email ↗</a><a class="btn" href="${D.contact.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="${D.contact.github}" target="_blank" rel="noopener">GitHub ↗</a>
-      <div style="margin-top:14px" class="muted">Resumes</div>${D.resumes.map(r => `<a class="btn" href="${r.href}" target="_blank">⤓ ${r.label}</a>`).join('')}
+      <div style="margin-top:14px" class="muted">Resume</div>${D.resumePage ? `<a class="btn" href="${D.resumePage}">Read it here →</a>` : ''}${D.resumes.map(r => `<a class="btn" href="${r.href}" target="_blank">⤓ ${r.label}</a>`).join('')}
       ${window.Pidge ? '<div style="margin-top:14px" class="muted">Feeling quirky?</div><button class="btn" data-pidge="1">🐦 Send a note by pigeon</button>' : ''}
       <p class="muted" style="margin-top:10px">${D.location} · <a href="?plain">text-only version of this site</a></p>` })
   };
