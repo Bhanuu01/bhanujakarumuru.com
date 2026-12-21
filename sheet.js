@@ -38,12 +38,33 @@
   .sheet .btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:var(--sh-btn-radius,12px);border:var(--sh-btn-border,1px solid var(--sh-line));box-shadow:var(--sh-btn-shadow,none);margin:0 8px 8px 0;transition:background .2s,color .2s}
   .sheet .btn:hover{background:var(--sh-accent);color:#0E0D24;border-color:var(--sh-accent)}
   .sheet .big{font-family:var(--sh-display,'Anton',sans-serif);font-weight:var(--sh-display-w,400);font-size:26px;text-transform:var(--sh-display-case,uppercase);line-height:1.1}
-  .sheet .back{all:unset;cursor:pointer;font-size:11px;color:var(--sh-accent);margin-bottom:10px;display:inline-block}`;
+  .sheet .back{all:unset;cursor:pointer;font-size:11px;color:var(--sh-accent);margin-bottom:10px;display:inline-block}
+  /* size: fits its content (up to the window), and can be dragged. Width from the inner edge, height from the bottom (top on phones). */
+  .sheet{bottom:auto;max-height:calc(100% - 32px)}
+  .sheet .body{flex:1 1 auto;min-height:0}
+  .sheet header,.sheet nav{flex:none}
+  .sheet .grip{position:absolute;z-index:3;touch-action:none;outline:none}
+  .sheet .grip::after{content:"";position:absolute;border-radius:4px;background:var(--sh-muted);opacity:0;transition:opacity .2s}
+  .sheet:hover .grip::after,.sheet .grip:focus-visible::after,.sheet.dragging .grip::after{opacity:.55}
+  .sheet .grip:hover::after,.sheet .grip:focus-visible::after{opacity:.9}
+  .sheet .grip-x{top:0;bottom:0;width:12px;cursor:ew-resize}
+  .sheet.right .grip-x{left:0}.sheet.left .grip-x{right:0}
+  .sheet .grip-x::after{top:50%;left:4px;width:4px;height:46px;margin-top:-23px}
+  .sheet .grip-y{left:0;right:0;bottom:0;height:12px;cursor:ns-resize}
+  .sheet .grip-y::after{left:50%;bottom:4px;width:46px;height:4px;margin-left:-23px}
+  .sheet.dragging,.sheet.dragging *{user-select:none;-webkit-user-select:none}
+  @media (max-width:900px){
+    .sheet,.sheet.right,.sheet.left{top:auto;bottom:0;left:0;right:0;width:100%;max-height:calc(100% - 56px);border-radius:var(--sh-radius,22px) var(--sh-radius,22px) 0 0;border-bottom:0}
+    .sheet header{padding-top:24px}
+    .sheet .grip-x{display:none}
+    .sheet .grip-y{top:0;bottom:auto;height:22px;cursor:grab}
+    .sheet .grip-y::after{top:8px;bottom:auto;opacity:.55}
+  }`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   const el = document.createElement('aside');
   el.className = 'sheet right';
-  el.innerHTML = `<header><div><div class="tag"></div><h2></h2></div><button class="x" aria-label="Close">✕</button></header><nav></nav><div class="body"></div>`;
+  el.innerHTML = `<header><div><div class="tag"></div><h2></h2></div><button class="x" aria-label="Close">✕</button></header><nav></nav><div class="body"></div><div class="grip grip-x" role="separator" aria-orientation="vertical" aria-label="Drag to change the panel's width (double-click to reset)" tabindex="0"></div><div class="grip grip-y" role="separator" aria-orientation="horizontal" aria-label="Drag to change the panel's height (double-click to reset)" tabindex="0"></div>`;
   document.body.appendChild(el);
   const $tag = el.querySelector('.tag'), $h = el.querySelector('h2'), $nav = el.querySelector('nav'), $body = el.querySelector('.body');
   const NAV = [['experience', 'Experience'], ['projects', 'Projects'], ['skills', 'Skills'], ['research', 'Research'], ['about', 'About'], ['contact', 'Contact']];
@@ -79,11 +100,88 @@
       <p class="muted" style="margin-top:10px">${D.location} · <a href="?plain">text-only version of this site</a></p>` })
   };
 
-  let open = false, current = null, listeners = [];
-  function render(key) {
+  let open = false, current = null, listeners = [], sizeListeners = [];
+
+  // ---------- size: remembered per visitor; desktop has width + height, phones only height ----------
+  const phone = () => innerWidth <= 900;
+  const KEY = 'sheet-size';
+  let size = {}; try { size = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(size)); } catch (e) {} };
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const lim = () => phone()
+    ? { h: [Math.min(220, innerHeight * 0.3), innerHeight - 56] }
+    : { w: [360, Math.max(360, Math.min(980, innerWidth - 120))], h: [240, innerHeight - 32] };
+  const pinnedH = () => phone() ? size.hp != null : size.h != null;
+  function emitResize() { sizeListeners.forEach(f => f()); }
+  function applySize() {
+    const L = lim();
+    if (phone()) { el.style.width = ''; el.style.height = size.hp != null ? clamp(size.hp * innerHeight, ...L.h) + 'px' : ''; }
+    else {
+      el.style.width = size.w != null ? clamp(size.w, ...L.w) + 'px' : '';
+      el.style.height = size.h != null ? clamp(size.h, ...L.h) + 'px' : '';
+    }
+    emitResize();
+  }
+  function dragGrip(grip, axis) {
+    let start = null;
+    grip.addEventListener('pointerdown', e => {
+      if (e.button) return;
+      e.preventDefault(); try { grip.setPointerCapture(e.pointerId); } catch (err) {}
+      gsap.killTweensOf(el, 'height');
+      start = { x: e.clientX, y: e.clientY, w: el.offsetWidth, h: el.offsetHeight };
+      el.classList.add('dragging');
+      // follow the pointer anywhere on the page until it's released (capture phase, so the panel's own stopPropagation can't hide it)
+      addEventListener('pointermove', move, true); addEventListener('pointerup', end, true); addEventListener('pointercancel', end, true);
+    });
+    const move = e => {
+      if (!start) return;
+      const L = lim();
+      if (axis === 'x') {
+        const d = el.classList.contains('left') ? e.clientX - start.x : start.x - e.clientX;
+        size.w = clamp(start.w + d, ...L.w);
+      } else if (phone()) {
+        const h = start.h - (e.clientY - start.y);           // handle on top: drag up = taller
+        el.style.height = clamp(h, 120, L.h[1]) + 'px'; emitResize(); return;
+      } else size.h = clamp(start.h + (e.clientY - start.y), ...L.h);
+      applySize();
+    };
+    const end = e => {
+      if (!start) return;
+      removeEventListener('pointermove', move, true); removeEventListener('pointerup', end, true); removeEventListener('pointercancel', end, true);
+      el.classList.remove('dragging');
+      if (axis === 'y' && phone()) {
+        const h = el.offsetHeight;
+        if (h < Math.min(200, innerHeight * 0.26)) { start = null; el.style.height = ''; Sheet.close(); return; } // flicked down: close
+        size.hp = clamp(h, ...lim().h) / innerHeight; applySize();
+      }
+      start = null; save();
+    };
+    grip.addEventListener('dblclick', () => {                // back to "fit the content"
+      const h0 = el.offsetHeight;
+      if (axis === 'x') delete size.w; else if (phone()) delete size.hp; else delete size.h;
+      save(); applySize();
+      if (axis === 'y') { const h1 = el.offsetHeight; gsap.fromTo(el, { height: h0 }, { height: h1, duration: 0.4, ease: 'power3.out', clearProps: 'height', onUpdate: emitResize }); }
+    });
+    grip.addEventListener('keydown', e => {                  // arrows resize too
+      const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (!k) return; e.preventDefault();
+      const step = e.shiftKey ? 80 : 24, L = lim();
+      if (axis === 'x') size.w = clamp(el.offsetWidth + (el.classList.contains('left') ? k[0] : -k[0]) * step, ...L.w);
+      else if (phone()) size.hp = clamp(el.offsetHeight - k[1] * step, ...L.h) / innerHeight;
+      else size.h = clamp(el.offsetHeight + k[1] * step, ...L.h);
+      save(); applySize();
+    });
+  }
+  dragGrip(el.querySelector('.grip-x'), 'x');
+  dragGrip(el.querySelector('.grip-y'), 'y');
+  addEventListener('resize', () => { if (open) applySize(); });
+  function render(key, glideIt) {
     const [k, arg] = key.split(':');
     const r = R[k](arg);
+    const glide = glideIt && !pinnedH();
+    const h0 = glide ? el.offsetHeight : 0;
     $tag.textContent = r.tag; $h.textContent = r.h; $body.innerHTML = r.html; $body.scrollTop = 0;
+    if (glide) { const h1 = el.offsetHeight; if (Math.abs(h1 - h0) > 2) gsap.fromTo(el, { height: h0 }, { height: h1, duration: 0.45, ease: 'power3.out', clearProps: 'height', onUpdate: emitResize, onComplete: emitResize }); }
     $nav.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === (k === 'project' ? 'projects' : k)));
     gsap.from($body.children, { y: 18, opacity: 0, duration: 0.55, ease: 'power3.out', stagger: 0.05 });
     gsap.from([$tag, $h], { y: 12, opacity: 0, duration: 0.5, ease: 'power3.out', stagger: 0.05 });
@@ -94,23 +192,25 @@
       if (key === current && open) return;
       const first = !open; current = key; open = true;
       if (first) {
-        render(key);
+        applySize(); render(key);
         const dx = el.classList.contains('left') ? -60 : 60;
-        gsap.fromTo(el, { autoAlpha: 0, x: dx, scale: 0.98 }, { autoAlpha: 1, x: 0, scale: 1, duration: 0.75, ease: 'expo.out' });
+        if (phone()) gsap.fromTo(el, { autoAlpha: 0, y: 80, x: 0, scale: 1 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'expo.out' });
+        else gsap.fromTo(el, { autoAlpha: 0, x: dx, y: 0, scale: 0.98 }, { autoAlpha: 1, x: 0, scale: 1, duration: 0.75, ease: 'expo.out' });
       } else {
-        gsap.to($body.children, { opacity: 0, y: -8, duration: 0.16, ease: 'power2.in', stagger: 0.01, onComplete: () => render(key) });
+        gsap.to($body.children, { opacity: 0, y: -8, duration: 0.16, ease: 'power2.in', stagger: 0.01, onComplete: () => render(key, true) });
       }
       listeners.forEach(f => f(key));
     },
     close() {
       if (!open) return; open = false; current = null;
       const dx = el.classList.contains('left') ? -40 : 40;
-      gsap.to(el, { autoAlpha: 0, x: dx, duration: 0.35, ease: 'power3.in' });
+      gsap.to(el, phone() ? { autoAlpha: 0, y: 60, duration: 0.3, ease: 'power3.in' } : { autoAlpha: 0, x: dx, duration: 0.35, ease: 'power3.in' });
       listeners.forEach(f => f(null));
     },
     get isOpen() { return open; },
     get current() { return current; },
     onChange(f) { listeners.push(f); },
+    onResize(f) { sizeListeners.push(f); }, // fires while the visitor drags the panel or it glides to a new height
     el
   };
   el.addEventListener('click', e => {

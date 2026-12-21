@@ -180,7 +180,7 @@
   }
 
   // move launcher/panel out from under the slide-out sheet
-  if (window.Sheet?.onChange) window.Sheet.onChange(key => {
+  const dodge = key => {
     const el = Sheet.el, wide = el.offsetWidth > innerWidth * 0.7;
     const shift = key && !wide ? Math.max(0, innerWidth - el.offsetLeft - 4) : 0;
     if (G) {
@@ -188,7 +188,9 @@
       G.to(launch, { autoAlpha: key && wide ? 0 : 1, duration: 0.3, overwrite: 'auto' });
     } else root.style.setProperty('--pd-shift', shift + 'px');
     if (key && wide) hide();
-  });
+  };
+  if (window.Sheet?.onChange) window.Sheet.onChange(dodge);
+  if (window.Sheet?.onResize) window.Sheet.onResize(() => { if (Sheet.isOpen) dodge(Sheet.current); }); // panel dragged wider/narrower
 
   // ---------- chat brain (all local, from data.js) ----------
   const norm = s => s.toLowerCase().replace(/[^a-z0-9+#.\s-]/g, ' ');

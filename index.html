@@ -13,7 +13,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="city.css?v=15">
+<link rel="stylesheet" href="city.css?v=16">
 <!--ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://bhanujakarumuru.com/","mainEntity":{"@type":"Person","name":"Bhanuja Karumuru","url":"https://bhanujakarumuru.com/","jobTitle":"Software Engineer","description":"Software engineer · ML systems & GPU kernels","address":{"@type":"PostalAddress","addressLocality":"New York","addressRegion":"NY","addressCountry":"US"},"sameAs":["https://linkedin.com/in/bhanujakarumuru","https://github.com/Bhanuu01"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"New York University"},{"@type":"CollegeOrUniversity","name":"NIT Sikkim"}],"knowsAbout":["CUDA","Triton","GPU kernels","ML infrastructure","Distributed systems","AWS","Python","C++","Java"]}}</script><!--ld:end-->
 <script>/* no-3D safety net: show the plain-text page when WebGL is missing, the 3D fails, or it takes too long. ?plain forces it. */
 (function () {
@@ -86,12 +86,12 @@
 <p>MS Computer Engineering @ NYU · graduating May 2027. Open to SDE, ML infrastructure and GPU / inference roles. Email <a href="mailto:bk3170@nyu.edu">bk3170@nyu.edu</a>, or find me on <a href="https://linkedin.com/in/bhanujakarumuru" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://github.com/Bhanuu01" target="_blank" rel="noopener">GitHub</a>.</p>
 </section>
 <!--plain:end--></main>
-<script src="data.js?v=15"></script>
+<script src="data.js?v=16"></script>
 <script src="vendor/gsap/gsap.min.js"></script>
 <script src="vendor/gsap/SplitText.min.js"></script>
-<script src="sheet.js?v=15"></script>
-<script src="pidge.js?v=15"></script>
-<script src="city-fx.js?v=15"></script>
+<script src="sheet.js?v=16"></script>
+<script src="pidge.js?v=16"></script>
+<script src="city-fx.js?v=16"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -211,7 +211,8 @@ const HOME = { target: new THREE.Vector3(0.5, 4.5, -1), az: 0.66, el: 0.52, dist
 const HOME_ZOOM = .72;
 const homePos = () => HOME.target.clone().add(new THREE.Vector3().setFromSphericalCoords(HOME.dist, Math.PI / 2 - HOME.el, HOME.az));
 const fitFog = () => { scene.fog.near = HOME.dist + 34; scene.fog.far = HOME.dist + 360; };
-const VO_OPEN = () => innerWidth > 900 ? { x: .17, y: 0 } : { x: 0, y: HOME.vo.y };
+// with a panel open, centre the city in the space left of it (the panel's width can be dragged)
+const VO_OPEN = () => innerWidth > 900 ? { x: Math.min(.36, .92 * ((window.Sheet?.el.offsetWidth || 460) + 16) / (2 * innerWidth)), y: 0 } : { x: 0, y: HOME.vo.y };
 const vo = { x: HOME.vo.x, y: 0 }, voTarget = { x: HOME.vo.x, y: 0 };
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = 0.06; controls.rotateSpeed = 0.55; controls.zoomSpeed = 0.7; controls.enablePan = false;
@@ -2079,6 +2080,7 @@ Sheet.onChange(key => {
   const g = towerFor(id);
   if (g) focusTower(g); else { focus = null; flyTo(homePos(), HOME.target, 2); }
 });
+Sheet.onResize?.(() => { if (Sheet.isOpen && innerWidth > 900) voTarget.x = VO_OPEN().x; });
 document.querySelectorAll('.bar [data-k]').forEach(b => b.onclick = () => Sheet.open(b.dataset.k));
 addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (Sheet.isOpen) Sheet.close(); else if (introDone) goHome(); });
 
