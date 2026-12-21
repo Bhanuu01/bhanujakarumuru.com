@@ -251,7 +251,7 @@
     const p = projectMatch(s);
     if (p && !/\b(projects|all)\b/.test(s)) return {
       t: `${p.name} — ${p.tagline}.\n` + p.metrics.map(([v, l]) => `• ${v} ${l}`).join('\n') + `\nBuilt with ${p.stack.join(', ')}.`,
-      a: [['Open ' + p.name, openSheet('project:' + p.id)]].concat(p.link ? [['GitHub ↗', () => window.open(p.link, '_blank')]] : [])
+      a: [['Open ' + p.name, openSheet('project:' + p.id)]].concat(p.link ? [['GitHub ↗', () => window.open(p.link, '_blank')]] : []).concat(p.reads?.length ? [['Case study ↗', () => window.open(p.reads[0][1], '_blank')]] : [])
     };
     for (const it of intents) if (it.re.test(s)) return it.run(s);
     return { t: `Coo…? 🤔 I'm just a pigeon. Try asking about ${first}'s projects, the Amazon internship, CUDA/Triton work, research, skills — or how to get in touch.`, a: [['💼 Experience', () => answer('experience')], ['🗂 Projects', () => answer('projects')], ['💌 Contact', () => answer('contact')]] };

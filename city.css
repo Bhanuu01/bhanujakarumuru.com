@@ -276,3 +276,7 @@ html.dark .plain a{color:var(--taxi)}
 }
 .plain .pl-name{border:0;padding:0}
 @media (max-width:900px){.cv-menu .lg{display:none}}
+/* v7: "read more" links to the case studies on the writing site */
+html .sheet .reads{margin-top:12px}
+html .sheet .reads .muted{font-size:12px;margin-bottom:4px}
+.plain .pl-reads{font-size:13.5px;margin-top:8px}

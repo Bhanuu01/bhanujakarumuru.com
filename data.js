@@ -41,6 +41,7 @@ window.PORTFOLIO = {
     {
       id: 'salesup', org: 'Yellowlake Technologies', title: 'Software Development Engineer', team: 'SalesUp (B2B CRM) · promoted from SWE intern',
       where: 'Kolkata, India', when: 'Jul 2024 – Jul 2025', color: '#FFB547',
+      reads: [['How moving work off the request path cut P99 latency 25%', 'https://bhanuu01.github.io/blog/backend-p99-latency-reduction/']],
       stack: ['Python', 'Flask', 'REST', 'RAG', 'Vector search', 'Docker', 'Jenkins', 'AWS'],
       metrics: [['+40%', 'API throughput'], ['−25%', 'P99 API latency'], ['+25%', 'email engagement'], ['−30%', 'release cycle time']],
       bullets: [
@@ -84,6 +85,7 @@ window.PORTFOLIO = {
     },
     {
       id: 'fla', name: 'FusedLinearAttention', kind: 'gpu', color: '#FF7A2F', link: 'https://github.com/Bhanuu01/Fused-Linear-Attention',
+      reads: [['Case study', 'https://bhanuu01.github.io/projects/fused-linear-attention/'], ['Profiling notes on H100', 'https://bhanuu01.github.io/blog/cuda-transformer-inference-notes/']],
       tagline: 'CUDA kernels fusing QKV projection + attention on H100',
       stack: ['CUDA C++', 'WMMA', 'BF16', 'Tensor Cores'],
       metrics: [['1.41×', 'vs. PyTorch SDPA at N=128'], ['1.22×', 'at N=64'], ['−54.6%', 'projected HBM reads']],
@@ -115,6 +117,7 @@ window.PORTFOLIO = {
     },
     {
       id: 'mlops', name: 'Deadline & Expiry Detection', kind: 'ml', color: '#FFB547', link: 'https://github.com/Bhanuu01/Datanauts-Intelligent-Deadline-Expiry-Detection',
+      reads: [['Case study', 'https://bhanuu01.github.io/projects/deadline-detection-system/'], ['Pipeline design write-up', 'https://bhanuu01.github.io/blog/production-mlops-deadline-detection/']],
       tagline: 'MLOps pipeline that finds deadlines in legal documents',
       stack: ['BERT', 'RoBERTa', 'Python', 'MLflow', 'Ray Tune', 'Chameleon Cloud', 'Paperless-ngx'],
       metrics: [['BERT NER', 'temporal expressions'], ['RoBERTa', 'CUAD classifier'], ['autoscaling', 'queue-depth based']],
@@ -145,6 +148,8 @@ window.PORTFOLIO = {
     { school: 'NIT Sikkim', degree: 'B.Tech in Electronics and Communication Engineering', where: 'Sikkim, India', when: 'Dec 2020 – May 2024' }
   ],
   publicationsCode: 'https://github.com/Bhanuu01/Automatic-Speech-Severity-Classification',
+  publicationsReads: [['Why dysarthric speech classification is mostly a data problem', 'https://bhanuu01.github.io/blog/dysarthric-speech-classification-notes/']],
+  writing: { projects: 'https://bhanuu01.github.io/projects/', blog: 'https://bhanuu01.github.io/blog/' },
   publications: [
     { title: 'Fusion of Data Augmentation for Improved Dysarthria Severity Classification', venue: 'Springer Journal of Signal Processing Systems', year: 'Accepted 2026' },
     { title: 'In-Domain Data Augmentation for Dysarthria Severity Classification', venue: 'IEEE SPCOM 2024 (peer-reviewed international conference)', year: '2024' }
