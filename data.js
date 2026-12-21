@@ -83,7 +83,7 @@ window.PORTFOLIO = {
       ]
     },
     {
-      id: 'fla', name: 'FusedLinearAttention', kind: 'gpu', color: '#FF7A2F', link: 'https://github.com/Bhanuu01',
+      id: 'fla', name: 'FusedLinearAttention', kind: 'gpu', color: '#FF7A2F', link: 'https://github.com/Bhanuu01/Fused-Linear-Attention',
       tagline: 'CUDA kernels fusing QKV projection + attention on H100',
       stack: ['CUDA C++', 'WMMA', 'BF16', 'Tensor Cores'],
       metrics: [['1.41×', 'vs. PyTorch SDPA at N=128'], ['1.22×', 'at N=64'], ['−54.6%', 'projected HBM reads']],
@@ -114,7 +114,7 @@ window.PORTFOLIO = {
       ]
     },
     {
-      id: 'mlops', name: 'Deadline & Expiry Detection', kind: 'ml', color: '#FFB547',
+      id: 'mlops', name: 'Deadline & Expiry Detection', kind: 'ml', color: '#FFB547', link: 'https://github.com/Bhanuu01/Datanauts-Intelligent-Deadline-Expiry-Detection',
       tagline: 'MLOps pipeline that finds deadlines in legal documents',
       stack: ['BERT', 'RoBERTa', 'Python', 'MLflow', 'Ray Tune', 'Chameleon Cloud', 'Paperless-ngx'],
       metrics: [['BERT NER', 'temporal expressions'], ['RoBERTa', 'CUAD classifier'], ['autoscaling', 'queue-depth based']],
@@ -144,6 +144,7 @@ window.PORTFOLIO = {
     { school: 'New York University', degree: 'MS in Computer Engineering', gpa: '3.778', where: 'New York, USA', when: 'Expected May 2027', note: 'GPU Architecture & Programming · High-Performance ML · Deep Learning · Efficient AI · Data Center & Cloud Computing · MLOps · Computer Systems & Architecture' },
     { school: 'NIT Sikkim', degree: 'B.Tech in Electronics and Communication Engineering', where: 'Sikkim, India', when: 'Dec 2020 – May 2024' }
   ],
+  publicationsCode: 'https://github.com/Bhanuu01/Automatic-Speech-Severity-Classification',
   publications: [
     { title: 'Fusion of Data Augmentation for Improved Dysarthria Severity Classification', venue: 'Springer Journal of Signal Processing Systems', year: 'Accepted 2026' },
     { title: 'In-Domain Data Augmentation for Dysarthria Severity Classification', venue: 'IEEE SPCOM 2024 (peer-reviewed international conference)', year: '2024' }
