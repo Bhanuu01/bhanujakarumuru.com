@@ -159,7 +159,7 @@ window.PORTFOLIO = {
       ['2020–24', 'NIT Sikkim', 'B.Tech in ECE. A year of speech research with one professor became an IEEE paper and, later, a journal article.']
     ],
     hackathons: [['CogniChip', 'AI-guided RTL optimization'], ['FloodIQ', 'NYC flood-risk forecasting'], ['Mirror', 'Gemini-powered fashion finder']],
-    life: [['🍜', 'trying new restaurants'], ['🍳', 'cooking'], ['🏸', 'badminton (badly)'], ['🏋️', 'the gym'], ['☕', 'long talks with close friends']]
+    life: [['🍜', 'trying new restaurants'], ['🏸', 'badminton (badly)'], ['🏋️', 'the gym'], ['☕', 'long talks with close friends']]
   },
   education: [
     { school: 'New York University', degree: 'MS in Computer Engineering', gpa: '3.778', where: 'New York, USA', when: 'Expected May 2027', note: 'GPU Architecture & Programming · High-Performance ML · Deep Learning · Efficient AI · Data Center & Cloud Computing · MLOps · Computer Systems & Architecture' },
