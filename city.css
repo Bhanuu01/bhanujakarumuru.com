@@ -4,16 +4,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Anton&family=DM+Serif+Display:ital@0;1&family=Geist+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap');
 
 :root{
-  --paper:#FFF8EC; --ink:#1B1B22; --taxi:#F5C33B; --tomato:#E0533D; --steel:#5B8DD6; --park:#6E8F57;
-  --sky-top:#6F8FC9; --lilac:#B9A6D0; --peach:#F2B38F; --horizon:#F8E6CC;
+  --paper:#EEDCC8; --ink:#22161C; --taxi:#F5C33B; --tomato:#B23A2A; --steel:#5B8DD6; --park:#6E8F57;
+  --sky-top:#5B3F7A; --lilac:#9A5A7E; --peach:#D9876A; --horizon:#EBC3A0;
   --city-display:'Archivo', sans-serif;
   --city-board:'Archivo', sans-serif; /* billboards stay sign-style whatever the headline font */
-  --sh-bg:#FFFBF3; --sh-fg:#1B1B22; --sh-muted:#59544D; --sh-line:#E8DCC6; --sh-accent:#C8412C; --sh-chip:#F4E9D3;
-  --sh-card:#FFFFFF; --sh-radius:14px; --sh-border:2px solid #1B1B22; --sh-shadow:6px 6px 0 #1B1B22;
+  --sh-bg:#EEDCC8; --sh-fg:#22161C; --sh-muted:#59544D; --sh-line:#D6BBA2; --sh-accent:#B23A2A; --sh-chip:#E3CBB4;
+  --sh-card:#F7EBDD; --sh-radius:14px; --sh-border:2px solid #22161C; --sh-shadow:6px 6px 0 #22161C;
   --sh-display:var(--city-display); --sh-display-w:900; --sh-display-case:none; --sh-display-size:32px;
   --sh-body:'Inter',system-ui,sans-serif; --sh-h3:var(--city-display); --sh-btn-radius:0; --sh-btn-border:2px solid #1B1B22;
   --sh-btn-shadow:2px 2px 0 #1B1B22; --sh-item-radius:10px;
-  --pd-bg:#FFFBF3; --pd-fg:#1B1B22; --pd-accent:#F5C33B; --pd-accent-2:#E0533D; --pd-muted:#59544D; --pd-line:#E8DCC6; --pd-card:#FFFFFF;
+  --pd-bg:#EEDCC8; --pd-fg:#22161C; --pd-accent:#F5C33B; --pd-accent-2:#B23A2A; --pd-muted:#59544D; --pd-line:#D6BBA2; --pd-card:#F7EBDD;
   --pd-font:'Inter',system-ui,sans-serif; --pd-display:var(--city-display);
   --ease:cubic-bezier(.22,1,.36,1);
 }
@@ -189,7 +189,8 @@ html.dark .theme .i-moon{opacity:1;transform:none}
 .pin.hide{opacity:0;pointer-events:none}
 
 /* ---------- dark mode: the night city ---------- */
-html.dark{--horizon:#1C1B33;--ink:#F3EDE2;--paper:#17181F;
+html.dark{--horizon:#1C1B33;--ink:#F3EDE2;--paper:#17181F;--tomato:#E0533D;--pd-accent-2:#E0533D;
+  --sky-top:#6F8FC9;--lilac:#B9A6D0;--peach:#F2B38F; /* night keeps its own accents; the light palette in :root does not leak in */
   --sh-bg:#17181F;--sh-fg:#F1EBDF;--sh-muted:#B3AC9F;--sh-line:#33343F;--sh-accent:#F5C33B;--sh-chip:#272834;--sh-card:#1E1F29;
   --sh-border:2px solid #F1EBDF;--sh-shadow:6px 6px 0 #F5C33B;--sh-btn-border:2px solid #F1EBDF;--sh-btn-shadow:2px 2px 0 #F5C33B;
   --pd-bg:#17181F;--pd-fg:#F1EBDF;--pd-muted:#B3AC9F;--pd-line:#33343F;--pd-card:#1E1F29}

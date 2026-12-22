@@ -13,7 +13,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="city.css?v=17">
+<link rel="stylesheet" href="city.css?v=18">
 <!--ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://bhanujakarumuru.com/","mainEntity":{"@type":"Person","name":"Bhanuja Karumuru","url":"https://bhanujakarumuru.com/","jobTitle":"Software Engineer","description":"Software engineer · ML systems & GPU kernels","address":{"@type":"PostalAddress","addressLocality":"New York","addressRegion":"NY","addressCountry":"US"},"sameAs":["https://linkedin.com/in/bhanujakarumuru","https://github.com/Bhanuu01"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"New York University"},{"@type":"CollegeOrUniversity","name":"NIT Sikkim"}],"knowsAbout":["CUDA","Triton","GPU kernels","ML infrastructure","Distributed systems","AWS","Python","C++","Java"]}}</script><!--ld:end-->
 <script>/* no-3D safety net: show the plain-text page when WebGL is missing, the 3D fails, or it takes too long. ?plain forces it. */
 (function () {
@@ -86,12 +86,12 @@
 <p>MS Computer Engineering @ NYU · graduating May 2027. Open to SDE, ML infrastructure and GPU / inference roles. Email <a href="mailto:bk3170@nyu.edu">bk3170@nyu.edu</a>, or find me on <a href="https://linkedin.com/in/bhanujakarumuru" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://github.com/Bhanuu01" target="_blank" rel="noopener">GitHub</a>.</p>
 </section>
 <!--plain:end--></main>
-<script src="data.js?v=17"></script>
+<script src="data.js?v=18"></script>
 <script src="vendor/gsap/gsap.min.js"></script>
 <script src="vendor/gsap/SplitText.min.js"></script>
-<script src="sheet.js?v=17"></script>
-<script src="pidge.js?v=17"></script>
-<script src="city-fx.js?v=17"></script>
+<script src="sheet.js?v=18"></script>
+<script src="pidge.js?v=18"></script>
+<script src="city-fx.js?v=18"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -113,7 +113,7 @@ document.getElementById('kick').innerHTML = `// ${D.role.toLowerCase()}<br>// ${
 document.getElementById('intro').textContent = D.intro + ' Every landmark on this little Manhattan skyline is something I built: click a tower, or a billboard in the square.';
 
 // ---------- palette + seeded random (stable city between reloads) ----------
-const C = { skyTop: '#6F8FC9', lilac: '#B9A6D0', skyMid: '#F2B38F', horizon: '#F8E6CC', limestone: '#D8C8AC', brownstone: '#7A4A3A', brick: '#A4523D', steel: '#7F93A8', river: '#4E7A8C', park: '#6E8F57', asphalt: '#3B3B42', taxi: '#F5C33B', tomato: '#E0533D', ink: '#1B1B22', paper: '#FFF8EC', blue: '#5B8DD6', bridgeBlue: '#6E8FB8' };
+const C = { skyTop: '#6F8FC9', lilac: '#B9A6D0', skyMid: '#F2B38F', horizon: '#EBC3A0', limestone: '#D8C8AC', brownstone: '#7A4A3A', brick: '#A4523D', steel: '#7F93A8', river: '#4E7A8C', park: '#6E8F57', asphalt: '#3B3B42', taxi: '#F5C33B', tomato: '#E0533D', ink: '#1B1B22', paper: '#FFF8EC', blue: '#5B8DD6', bridgeBlue: '#6E8FB8' };
 let _s = 20261221;
 const rand = () => { _s = (_s + 0x6D2B79F5) | 0; let t = Math.imul(_s ^ (_s >>> 15), 1 | _s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const rr = (a, b) => a + rand() * (b - a), pick = a => a[Math.floor(rand() * a.length)];
@@ -143,6 +143,8 @@ function preTone(hex) {
   v.set(f(v.x), f(v.y), f(v.z)).applyMatrix3(ACES_IN_INV).multiplyScalar(.6 / EXPO);
   return new THREE.Color(Math.max(0, v.x), Math.max(0, v.y), Math.max(0, v.z));
 }
+// light-mode sky: "Ember sunset" (deep purple into a warm orange horizon); billboards keep C's own colours
+const SKY = { top: '#5B3F7A', lilac: '#9A5A7E', mid: '#D9876A', glow: '#FFC79A' };
 const HAZE = preTone(C.horizon);
 
 // ---------- canvas helpers ----------
@@ -160,7 +162,7 @@ renderer.setClearColor(HAZE);
 // ---------- dusk sky: screen-space gradient + low sun glow, drawn first; the fog colour is its horizon colour ----------
 const SKY_SUN_NDC = new THREE.Vector2(.36, .14);
 const skyU = {
-  cTop: { value: new THREE.Color(C.skyTop) }, cLil: { value: new THREE.Color(C.lilac) }, cPch: { value: new THREE.Color(C.skyMid) }, cHor: { value: new THREE.Color(C.horizon) }, cSun: { value: new THREE.Color('#FFE6BE') },
+  cTop: { value: new THREE.Color(SKY.top) }, cLil: { value: new THREE.Color(SKY.lilac) }, cPch: { value: new THREE.Color(SKY.mid) }, cHor: { value: new THREE.Color(C.horizon) }, cSun: { value: new THREE.Color(SKY.glow) },
   sunPos: { value: SKY_SUN_NDC.clone() }, sunK: { value: 1 }, aspect: { value: innerWidth / innerHeight }, shift: { value: 0 },
   invOut: { value: ACES_OUT_INV }, invIn: { value: ACES_IN_INV }, expo: { value: EXPO }
 };
@@ -223,8 +225,8 @@ controls.autoRotateSpeed = 0.3; controls.enabled = false;
 const sView = (x, z) => Math.cos(HOME.az) * x - Math.sin(HOME.az) * z, dView = (x, z) => -(Math.sin(HOME.az) * x + Math.cos(HOME.az) * z);
 
 // ---------- lights: low golden sun from the west (raking down the cross streets), lilac sky fill ----------
-scene.add(new THREE.HemisphereLight('#CBC6E6', '#80614F', 0.74));
-const sun = new THREE.DirectionalLight('#FFC386', 4.3);
+scene.add(new THREE.HemisphereLight('#E2B9A8', '#5A3A36', 0.74));
+const sun = new THREE.DirectionalLight('#FFB27A', 4.3);
 sun.position.copy(SUN); sun.castShadow = true;
 sun.shadow.mapSize.set(4096, 4096);
 Object.assign(sun.shadow.camera, { left: -54, right: 54, top: 50, bottom: -50, near: 10, far: 200 });
@@ -452,9 +454,9 @@ const M = {
   globe: new THREE.MeshStandardMaterial({ color: '#7BD389', emissive: '#55C46A', emissiveIntensity: .7, roughness: .3 }),
   glassCar: new THREE.MeshStandardMaterial({ color: '#2E3540', roughness: .2, metalness: .4, envMap: skyEnv, envMapIntensity: 1 }),
   paint: new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: .3, metalness: .15, envMap: skyEnv, envMapIntensity: .8 }),
-  water: new THREE.MeshStandardMaterial({ color: '#4E7A8C', roughness: .14, metalness: .1, normalMap: waterN, normalScale: new THREE.Vector2(.09, .09), envMap: skyEnv, envMapIntensity: 1.0 }),
+  water: new THREE.MeshStandardMaterial({ color: '#3D4C78', roughness: .14, metalness: .1, normalMap: waterN, normalScale: new THREE.Vector2(.09, .09), envMap: skyEnv, envMapIntensity: 1.0 }),
   waterSide: new THREE.MeshStandardMaterial({ color: '#2F5A68', roughness: .25, metalness: .1, envMap: skyEnv, envMapIntensity: .5 }),
-  pond: new THREE.MeshStandardMaterial({ color: '#4E7A8C', roughness: .05, metalness: .1, normalMap: waterN2, normalScale: new THREE.Vector2(.15, .15), envMap: skyEnv, envMapIntensity: 1.1 }),
+  pond: new THREE.MeshStandardMaterial({ color: '#3D4C78', roughness: .05, metalness: .1, normalMap: waterN2, normalScale: new THREE.Vector2(.15, .15), envMap: skyEnv, envMapIntensity: 1.1 }),
   cloth: new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: .85 }),
   red: new THREE.MeshStandardMaterial({ color: '#C8392B', emissive: '#E0533D', emissiveIntensity: .35, roughness: .35 }),
 };
@@ -2101,6 +2103,7 @@ const NIGHT = (() => {
     ...hemi.flatMap(h => [[h, 'intensity', .32], [h.color, 'rgb', new THREE.Color('#7A86C8')], [h.groundColor, 'rgb', new THREE.Color('#2A2230')]]),
     [sun.color, 'rgb', new THREE.Color('#A9B8FF')], [sun, 'intensity', 1.1], [fill, 'intensity', .25],
     [cloudMat.emissive, 'rgb', new THREE.Color('#3B3866')], [cloudMat, 'emissiveIntensity', .5],
+    ...[M.water, M.pond].map(m => [m.color, 'rgb', new THREE.Color('#4E7A8C')]),
     [renderer, 'toneMappingExposure', 1.15], [shadowPlane.material.color, 'rgb', new THREE.Color('#0A0918')],
     ...[M.lamp, M.globe].filter(Boolean).map(m => [m, 'emissiveIntensity', 3]),
     ...glow.flatMap(m => {
