@@ -346,10 +346,7 @@ themeBtn.addEventListener('click', () => {
   try { localStorage.setItem('city-theme', d ? 'dark' : 'light'); } catch (e) {}
   syncTheme();
 });
-// "back to the city": go back in history when we came from the city, so the browser can restore it instead of rebuilding it
-document.getElementById('back').addEventListener('click', (e) => {
-  try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (err) {}
-});
+// "back to the city" is a plain link to ./ : it always lands on the landing page, never a previously open panel
 </script>
 </body>
 </html>
