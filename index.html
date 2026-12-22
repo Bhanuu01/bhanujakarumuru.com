@@ -1912,7 +1912,7 @@ function resumeIdle() {
   idleCall?.kill(); idleSpin = false;
 }
 function flyTo(pos, target, dur = 1.8) {
-  flying?.kill(); idleSpin = false;
+  flying?.kill(); camIntro?.kill(); idleSpin = false; // a section opened during the opening sweep must win over it, or the city stays zoomed out
   flying = gsap.timeline({ defaults: { duration: reduce ? .01 : dur, ease: 'power3.inOut' }, onComplete: resumeIdle })
     .to(camera.position, { x: pos.x, y: pos.y, z: pos.z }, 0)
     .to(controls.target, { x: target.x, y: target.y, z: target.z }, 0);
@@ -1996,18 +1996,18 @@ function pinTick() {
   pinWrap.classList.toggle('on', on); if (!on) return;
   const panelL = Sheet.isOpen && innerWidth > 900 ? Sheet.el.getBoundingClientRect().left : innerWidth, placed = [];
   projTowers.map(x => { _pv.set(x.g.position.x, x.g.position.y + x.g.userData.ytop + .6, x.g.position.z); world.localToWorld(_pv).project(camera);
-      return { x, sx: (_pv.x + 1) / 2 * innerWidth, sy: (1 - _pv.y) / 2 * innerHeight, ok: _pv.z < 1 }; })
+      return { x, sx: (_pv.x + 1) / 2 * innerWidth, sy: Math.max((1 - _pv.y) / 2 * innerHeight, 66 + 34 + 16), top: (1 - _pv.y) / 2 * innerHeight < 66 + 34 + 16, ok: _pv.z < 1 }; })
     .sort((a, b) => b.sy - a.sy)
     .forEach(o => {
       const w = o.x.el.offsetWidth || 180, h = 34, pref = o.sx + w - 18 > panelL - 12;
       const clear = (l, t) => l > 8 && l + w < panelL - 8 && t > 66 && !placed.some(r => l < r.r + 6 && l + w > r.l - 6 && t < r.b + 5 && t + h > r.t - 5);
       // try the preferred side, then the other, rising a little each time; hide only if nothing fits
       let left = 0, top = 0, flip = pref, vis = false;
-      for (const lift of [12, 50, 88, 126, 164]) { for (const f of [pref, !pref]) { const l = f ? o.sx - w + 18 : o.sx - 18, t = o.sy - h - lift; if (clear(l, t)) { left = l; top = t; flip = f; vis = true; break; } } if (vis) break; }
+      for (const lift of [12, 50, 88, 126, 164, -26, -64, -102, -140]) { for (const f of [pref, !pref]) { for (const dx of o.top ? [0, -70, -140, 70] : [0]) { const l = (f ? o.sx - w + 18 : o.sx - 18) + dx, t = o.sy - h - lift; if (clear(l, t)) { left = l; top = t; flip = f; vis = true; o.slid = dx !== 0; break; } } if (vis) break; } if (vis) break; }
       vis = vis && o.ok && o.sx > 0 && o.sx < panelL - 8;
       if (vis) placed.push({ l: left, r: left + w, t: top, b: top + h });
       o.x.el.classList.toggle('flip', flip); o.x.el.classList.toggle('hide', !vis);
-      if (vis) { o.x.el.style.transform = `translate(${left}px, ${top}px)`; o.x.el.style.setProperty('--stem', (o.sy - top - h) + 'px'); }
+      if (vis) { o.x.el.style.transform = `translate(${left}px, ${top}px)`; o.x.el.style.setProperty('--stem', (o.slid ? 0 : Math.max(0, o.sy - top - h)) + 'px'); }
     });
 }
 // skills: the screens round the square swap to skill cards while Skills is open
@@ -2031,7 +2031,7 @@ const SCENES = {
       const box = new THREE.Box3(); projTowers.forEach(x => box.expandByPoint(x.g.position));
       const c = world.localToWorld(box.getCenter(new THREE.Vector3())); c.y = 4;
       projTowers.forEach(x => x.g.userData.lights.forEach(l => { l.base0 ??= l.base; l.base = Math.max(l.base0, 1.4); }));
-      const pts = projTowers.flatMap(x => { const v = world.localToWorld(x.g.position.clone()); v.y = CURB; return [v, v.clone().setY(CURB + x.g.userData.ytop + 5)]; });
+      const pts = projTowers.flatMap(x => { const v = world.localToWorld(x.g.position.clone()); v.y = CURB; return [v, v.clone().setY(CURB + (innerWidth > 900 ? Math.min(x.g.userData.ytop, 20) : x.g.userData.ytop + 5))]; }); // frame the tower bodies, not the spires: closer in; a label whose top runs off-screen pins to the top edge
       const az = HOME.az + .24, el = .55;
       flyTo(orbitAt(c, fitDist(c, az, el, pts), az, el), c, 2.1);
     },
@@ -2078,6 +2078,12 @@ Sheet.onChange(key => {
   voTarget.x = key ? VO_OPEN().x : HOME.vo.x; voTarget.y = key ? VO_OPEN().y : HOME.vo.y;
   gsap.to('.hero, .scrim, .bar, .strip', { autoAlpha: key ? 0 : 1, y: key ? 16 : 0, duration: key ? .45 : .8, ease: 'power3.out', delay: key ? 0 : .35, overwrite: 'auto' });
   gsap.to('.top .who', { autoAlpha: key ? 1 : 0, duration: key ? .6 : .3, ease: 'power2.out', delay: key ? .25 : 0, overwrite: 'auto' }); // the corner name only once the big hello is gone
+  // while the city is still rising, towers are not at their final size, so any framing would come out zoomed out: wait for the intro, then fly
+  if (!introDone) { pendingKey = key; return; }
+  sectionCam(key);
+});
+let pendingKey;
+function sectionCam(key) {
   const next = key && SCENES[key] ? key : null;
   if (SCN.cur && SCN.cur !== next) SCENES[SCN.cur].leave();
   if (!key) { SCN.cur = null; goHome(); return; }
@@ -2088,7 +2094,7 @@ Sheet.onChange(key => {
   if (focus && focus.userData.t.open === id) return;
   const g = towerFor(id);
   if (g) focusTower(g); else { focus = null; flyTo(homePos(), HOME.target, 2); }
-});
+}
 Sheet.onResize?.(() => { if (Sheet.isOpen && innerWidth > 900) voTarget.x = VO_OPEN().x; });
 document.querySelectorAll('.bar [data-k]').forEach(b => b.onclick = () => Sheet.open(b.dataset.k));
 Sheet.onChange(k => document.body.classList.toggle('sheet-open', !!k)); // the text-only link steps aside while a section is open
@@ -2170,7 +2176,7 @@ document.fonts.ready.then(redrawText);
 
 // ---------- intro: base rises, water fills, the island surfaces, the grid draws, buildings rise outward, bridges, landmarks, billboards ----------
 const split = new SplitText('.hero h1 .w', { type: 'chars' });
-const unlock = () => { if (introDone) return; introDone = true; controls.enabled = true; resumeIdle(); };
+const unlock = () => { if (introDone) return; introDone = true; controls.enabled = true; resumeIdle(); if (pendingKey !== undefined) { const k = pendingKey; pendingKey = undefined; if (k) sectionCam(k); } };
 const flickOn = { k: 0 };
 const markSorted = markRecs.slice();
 const camS = { az: HOME.az - .7, el: .98, dist: HOME.dist * 1.5 };
@@ -2293,7 +2299,7 @@ addEventListener('resize', () => {
   if (wasHome) { flying?.kill(); camera.position.copy(homePos()); controls.target.copy(HOME.target); }
   else if (!introDone) camS.dist = Math.max(camS.dist, HOME.dist);
 });
-window.__city = { vo, voTarget, SCN, catGrp, catView, towers, boards, camera, controls, intro, get camIntro() { return camIntro; }, perf, gtao, redrawText, home: HOME, fitHome, goHome, SLIDES, ORDER, tsBuildings, sView, dView, bridges, scene };
+window.__city = { vo, voTarget, SCN, catGrp, catView, towers, boards, camera, controls, intro, get camIntro() { return camIntro; }, get flying() { return flying; }, perf, gtao, redrawText, home: HOME, fitHome, goHome, SLIDES, ORDER, tsBuildings, sView, dView, bridges, scene };
 
 // ---------- start: compile every program, render a warm-up frame, then lift the curtain ----------
 const loading = document.getElementById('loading');
