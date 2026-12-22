@@ -151,7 +151,7 @@ window.PORTFOLIO = {
   about: {
     interests: ['LLM inference & serving', 'ML infrastructure', 'Distributed systems', 'Serverless backends'],
     quote: 'I walked away from a comfortable path once to chase a harder one. Turns out that\'s where I do my best work.',
-    now: { t: 'Kernels, teaching & the job hunt', d: 'Bit-exact Triton MoE kernels on H200 · TA for GPU Architecture & Programming · open to full-time SDE, ML infra and GPU / inference roles from May 2027' },
+    now: { t: 'Final year at NYU. Next stop: your team?', d: 'Bit-exact Triton MoE kernels on H200 · TA for GPU Architecture & Programming · open to full-time SDE, ML infra and GPU / inference roles from May 2027' },
     route: [
       ['2026', 'Amazon', 'SDE intern in Seattle: serverless backends for agentic AI, P95 session-list latency 10s → 1s.'],
       ['2025–27', 'NYU Tandon', 'MS Computer Engineering (GPA 3.778), to go deeper on the hardware–software boundary: memory hierarchy, kernels and what the profiler really shows.'],
