@@ -17,6 +17,7 @@
   .sheet nav{display:flex;gap:6px;padding:10px 22px;border-bottom:1px solid var(--sh-line);overflow-x:auto;scrollbar-width:none}
   .sheet nav button{all:unset;cursor:pointer;font-size:11px;padding:6px 10px;border-radius:var(--sh-btn-radius,20px);border:var(--sh-btn-border,1px solid var(--sh-line));box-shadow:var(--sh-btn-shadow,none);white-space:nowrap;transition:background .2s,color .2s,transform .15s,box-shadow .15s}
   .sheet nav{padding-bottom:13px}
+  @media (min-width:901px){.sheet nav{flex-wrap:wrap}}
   .sheet nav button:active,.sheet .btn:active{transform:translate(2px,2px);box-shadow:none}
   .sheet nav button.on,.sheet nav button:hover{background:var(--sh-fg);color:var(--sh-bg)}
   .sheet .body{flex:1;overflow-y:auto;padding:18px 22px 26px;font-size:12.5px;line-height:1.65;overscroll-behavior:contain}
@@ -59,7 +60,10 @@
     .sheet .grip-x{display:none}
     .sheet .grip-y{top:0;bottom:auto;height:22px;cursor:grab}
     .sheet .grip-y::after{top:8px;bottom:auto;opacity:.55}
-  }`;
+  }
+  /* every section opens at the same length; long ones scroll inside. Dragging still overrides it. */
+  .sheet{height:calc(100% - 32px)}
+  @media (max-width:900px){.sheet,.sheet.right,.sheet.left{height:72%}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   const el = document.createElement('aside');
@@ -67,7 +71,7 @@
   el.innerHTML = `<header><div><div class="tag"></div><h2></h2></div><button class="x" aria-label="Close">✕</button></header><nav></nav><div class="body"></div><div class="grip grip-x" role="separator" aria-orientation="vertical" aria-label="Drag to change the panel's width (double-click to reset)" tabindex="0"></div><div class="grip grip-y" role="separator" aria-orientation="horizontal" aria-label="Drag to change the panel's height (double-click to reset)" tabindex="0"></div>`;
   document.body.appendChild(el);
   const $tag = el.querySelector('.tag'), $h = el.querySelector('h2'), $nav = el.querySelector('nav'), $body = el.querySelector('.body');
-  const NAV = [['experience', 'Experience'], ['projects', 'Projects'], ['skills', 'Skills'], ['research', 'Research'], ['about', 'About'], ['contact', 'Contact']];
+  const NAV = [['experience', 'Experience'], ['projects', 'Projects'], ['skills', 'Skills'], ['research', 'Research & teaching'], ['publications', 'Publications'], ['about', 'About'], ['contact', 'Contact']];
   $nav.innerHTML = NAV.map(([k, l]) => `<button data-k="${k}">${l}</button>`).join('');
 
   const chips = a => `<div class="chips">${a.map(s => `<span class="chip">${s}</span>`).join('')}</div>`;
@@ -78,27 +82,27 @@
   const R = {
     projects: () => ({ tag: `// ${D.projects.length} projects`, h: 'Things I built', html:
       D.projects.map((p, i) => `<div class="item click" data-p="${p.id}"><div class="row"><h3>${String(i + 1).padStart(2, '0')} · ${p.name}</h3><span class="muted" style="font-size:10.5px"><span class="dot" style="background:${p.color}"></span>${kindLabel[p.kind]}</span></div>
-        <div class="muted" style="margin-top:4px">${p.tagline}</div><div class="row" style="margin-top:8px"><span style="color:var(--sh-accent)">${p.metrics[0][0]} <span class="muted">${p.metrics[0][1]}</span></span><span class="muted">${p.link ? 'code ✓ · ' : ''}${p.reads ? 'case study ✓ · ' : ''}open →</span></div></div>`).join('') +
-      (D.writing ? `<p class="muted" style="margin-top:6px">More projects (StyleSync, hackathons, VQA) and longer write-ups: <a href="${D.writing.projects}" target="_blank" rel="noopener">projects ↗</a> · <a href="${D.writing.blog}" target="_blank" rel="noopener">writing ↗</a></p>` : '') }),
+        <div class="muted" style="margin-top:4px">${p.tagline}</div><div class="row" style="margin-top:8px"><span style="color:var(--sh-accent)">${p.metrics[0][0]} <span class="muted">${p.metrics[0][1]}</span></span><span class="muted">${p.link ? 'code ✓ · ' : ''}${p.reads ? 'case study ✓ · ' : ''}open →</span></div></div>`).join('') }),
     project: id => { const p = D.projects.find(x => x.id === id); return { tag: `// project · ${kindLabel[p.kind]}`, h: p.name, html:
       `<button class="back" data-k="projects">← all projects</button><div class="muted">${p.tagline}</div>${metrics(p.metrics)}${chips(p.stack)}<ul>${p.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
       ${p.link ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener">View the code on GitHub ↗</a>` : ''}${reads(p.reads)}` }; },
     experience: () => ({ tag: '// work', h: 'Experience', html: D.experience.map(e => `<div class="item"><div class="row"><h3>${e.org}</h3><span class="muted">${e.when}</span></div>
-      <div>${e.title}</div><div class="muted">${e.team} · ${e.where}</div>${metrics(e.metrics)}<ul>${e.bullets.map(b => `<li>${b}</li>`).join('')}</ul>${chips(e.stack)}${reads(e.reads)}</div>`).join('') }),
-    research: () => ({ tag: '// research & teaching', h: 'Research', html: D.research.map(r => `<div class="item"><div class="row"><h3>${r.org}</h3></div><div>${r.title}</div><div class="muted">${r.when} · ${r.where}</div><ul>${r.bullets.map(b => `<li>${b}</li>`).join('')}</ul></div>`).join('') +
-      `<div class="item"><div class="row"><h3>${D.teaching.title}</h3></div><div class="muted">${D.teaching.when}</div><ul>${D.teaching.courses.map(c => `<li>${c}</li>`).join('')}</ul></div>` +
-      `<div class="item"><h3>Publications</h3><ul>${D.publications.map(p => `<li><b>${p.title}</b><br><span class="muted">${p.venue} · ${p.year}</span></li>`).join('')}</ul>${D.publicationsCode ? `<a class="btn" href="${D.publicationsCode}" target="_blank" rel="noopener">Code for the dysarthria work ↗</a>` : ''}${reads(D.publicationsReads)}</div>` }),
+      <div>${e.title}</div><div class="muted">${e.team} · ${e.where}</div>${metrics(e.metrics)}<ul>${e.bullets.map(b => `<li>${b}</li>`).join('')}</ul>${chips(e.stack)}${reads(e.reads)}</div>`).join('') +
+      `<div class="item"><div class="row"><h3>New York University</h3><span class="muted">${D.teaching.when}</span></div><div>Teaching Assistant</div><p class="muted" style="margin-top:6px">${D.teaching.short}</p><button class="back" data-k="research" style="margin:8px 0 0">All courses →</button></div>` }),
+    research: () => ({ tag: '// labs & classrooms', h: 'Research & teaching', html: D.research.map(r => `<div class="item"><div class="row"><h3>${r.org}</h3></div><div>${r.title}</div><div class="muted">${r.when} · ${r.where}</div><ul>${r.bullets.map(b => `<li>${b}</li>`).join('')}</ul></div>`).join('') +
+      `<div class="item"><div class="row"><h3>${D.teaching.title}</h3></div><div class="muted">${D.teaching.when}</div><ul>${D.teaching.courses.map(c => `<li>${c}</li>`).join('')}</ul></div>` }),
+    publications: () => ({ tag: `// ${D.publications.length} peer-reviewed papers`, h: 'Publications', html: D.publications.map(p => `<div class="item"><div class="row"><span class="muted">${p.venue}</span><span class="chip">${p.year}</span></div><h3 style="margin-top:6px">${p.title}</h3></div>`).join('') +
+      `${D.publicationsCode ? `<a class="btn" href="${D.publicationsCode}" target="_blank" rel="noopener">Code for the dysarthria work ↗</a>` : ''}${reads(D.publicationsReads)}` }),
     skills: () => ({ tag: '// toolbox', h: 'Skills', html: D.skills.map(s => `<div class="item"><h3>${s.g}</h3>${chips(s.items)}</div>`).join('') }),
     about: () => ({ tag: '// whoami', h: D.name, html: `<p class="big" style="margin-bottom:10px">${D.role}</p><p>${D.intro}</p>${metrics(D.stats.map(s => [s.v, s.l]))}
-      <div style="margin:2px 0 12px"><button class="btn" data-k="skills">My skills →</button><button class="btn" data-k="research">Research &amp; teaching →</button></div>
-      ${D.education.map(e => `<div class="item"><div class="row"><h3>${e.school}</h3><span class="muted">${e.when}</span></div><div>${e.degree}${e.gpa ? ` · GPA ${e.gpa}` : ''}</div>${e.note ? `<div class="muted" style="margin-top:6px">${e.note}</div>` : ''}</div>`).join('')}
-      <div class="item"><h3>Publications</h3><ul>${D.publications.map(p => `<li>${p.title}<br><span class="muted">${p.venue}</span></li>`).join('')}</ul>${D.publicationsCode ? `<a class="btn" href="${D.publicationsCode}" target="_blank" rel="noopener">Code for the dysarthria work ↗</a>` : ''}${reads(D.publicationsReads)}</div>` }),
+      <div style="margin:2px 0 12px"><button class="btn" data-k="skills">My skills →</button><button class="btn" data-k="research">Research &amp; teaching →</button><button class="btn" data-k="publications">Publications →</button></div>
+      ${D.education.map(e => `<div class="item"><div class="row"><h3>${e.school}</h3><span class="muted">${e.when}</span></div><div>${e.degree}${e.gpa ? ` · GPA ${e.gpa}` : ''}</div>${e.note ? `<div class="muted" style="margin-top:6px">${e.note}</div>` : ''}</div>`).join('')}` }),
     contact: () => ({ tag: '// say hello', h: 'Contact', html: `<p style="margin-bottom:14px">${D.status}. Open to SDE, ML infrastructure and GPU / inference roles.</p>
       <button class="btn" data-copy="${D.contact.email}">✉ ${D.contact.email} <span class="muted">copy</span></button>
       <a class="btn" href="mailto:${D.contact.email}">Send email ↗</a><a class="btn" href="${D.contact.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="${D.contact.github}" target="_blank" rel="noopener">GitHub ↗</a>
       <div style="margin-top:14px" class="muted">Resume</div>${D.resumePage ? `<a class="btn" href="${D.resumePage}">Read it here →</a>` : ''}${D.resumes.map(r => `<a class="btn" href="${r.href}" target="_blank">⤓ ${r.label}</a>`).join('')}
       ${window.Pidge ? '<div style="margin-top:14px" class="muted">Feeling quirky?</div><button class="btn" data-pidge="1">🐦 Send a note by pigeon</button>' : ''}
-      <p class="muted" style="margin-top:10px">${D.location} · <a href="?plain">text-only version of this site</a></p>` })
+      <p class="muted" style="margin-top:10px">${D.location}</p>` })
   };
 
   let open = false, current = null, listeners = [], sizeListeners = [];

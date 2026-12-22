@@ -68,6 +68,7 @@ window.PORTFOLIO = {
   ],
   teaching: {
     title: 'Teaching Assistant, New York University', when: 'Sep 2026 – Present',
+    short: 'TA for graduate GPU Architecture & Programming, Multicore Processors and Operating Systems, plus two HCI courses: labs, office hours and grading.',
     courses: ['GPU Architecture & Programming (CSCI-GA.3033-025)', 'Multicore Processors (CSCI-GA.3033-034)', 'Operating Systems (CSCI-GA.2250)', 'Human-Computer Interaction (CS-GY 6543)', 'Important Developments in HCI (CS-GY 9223)']
   },
 
