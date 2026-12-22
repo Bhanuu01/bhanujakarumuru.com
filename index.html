@@ -13,7 +13,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="city.css?v=27">
+<link rel="stylesheet" href="city.css?v=28">
 <!--ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://bhanujakarumuru.com/","mainEntity":{"@type":"Person","name":"Bhanuja Karumuru","url":"https://bhanujakarumuru.com/","jobTitle":"Software Engineer","description":"GPU kernels · LLM inference · backends","address":{"@type":"PostalAddress","addressLocality":"New York","addressRegion":"NY","addressCountry":"US"},"sameAs":["https://linkedin.com/in/bhanujakarumuru","https://github.com/Bhanuu01"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"New York University"},{"@type":"CollegeOrUniversity","name":"NIT Sikkim"}],"knowsAbout":["CUDA","Triton","GPU kernels","ML infrastructure","Distributed systems","AWS","Python","C++","Java"]}}</script><!--ld:end-->
 <script>/* no-3D safety net: show the plain-text page when WebGL is missing, the 3D fails, or it takes too long. ?plain forces it. */
 (function () {
@@ -47,7 +47,7 @@
   <button class="pl-theme" type="button" aria-label="Switch light or dark theme"><span class="d">🌙 Dark mode</span><span class="l">☀️ Light mode</span></button>
   <p class="pl-k">GPU kernels · LLM inference · backends · New York, NY</p>
   <h2 class="pl-name">Bhanuja Karumuru</h2>
-  <p class="pl-intro">Software engineer working where models meet hardware: GPU kernels, LLM inference, and backends that stay fast at scale.</p>
+  <p class="pl-intro">I build fast, reliable systems end to end: serverless backends for agentic AI at Amazon, bit-exact Triton kernels that make Mixtral decode up to 3.38× faster, and distributed infrastructure that doesn't drop a single job.</p>
   <ul class="pl-links">
     <li><a class="pri" href="resume.html">Resume →</a></li>
     <li><a class="" href="resume-sde.pdf" target="_blank" rel="noopener">⤓ SDE resume</a></li><li><a class="" href="resume-ml.pdf" target="_blank" rel="noopener">⤓ ML resume</a></li>
@@ -101,12 +101,12 @@
   b.addEventListener('click', function () { var d = !h.classList.contains('dark'); h.classList.toggle('dark', d); try { localStorage.setItem('city-theme', d ? 'dark' : 'light'); } catch (e) {} });
 })();</script>
 <!--plain:end--></main>
-<script src="data.js?v=27"></script>
+<script src="data.js?v=28"></script>
 <script src="vendor/gsap/gsap.min.js"></script>
 <script src="vendor/gsap/SplitText.min.js"></script>
-<script src="sheet.js?v=27"></script>
-<script src="pidge.js?v=27"></script>
-<script src="city-fx.js?v=27"></script>
+<script src="sheet.js?v=28"></script>
+<script src="pidge.js?v=28"></script>
+<script src="city-fx.js?v=28"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -125,7 +125,7 @@ gsap.registerPlugin(SplitText);
 const D = window.PORTFOLIO;
 document.getElementById('who').innerHTML = `<b>${D.name}</b> · ${D.short}`;
 document.getElementById('kick').innerHTML = `// ${D.role.toLowerCase()}<br>// ${D.location.toLowerCase()}`;
-document.getElementById('intro').textContent = D.intro + ' Click a tower or a billboard to explore.';
+document.getElementById('intro').textContent = D.intro + ' Every landmark on this little Manhattan skyline is something I built: click a tower, or a billboard in the square.';
 document.getElementById('intro').insertAdjacentHTML('beforeend', ' <a class="pl-link pl-in" href="?plain" title="The whole portfolio as one plain, fast page">Prefer plain text? →</a>'); // desktop: inline; phones use .pl-out under the clamped intro
 
 // ---------- palette + seeded random (stable city between reloads) ----------

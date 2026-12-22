@@ -7,7 +7,7 @@ window.PORTFOLIO = {
   short: 'SDE · ML systems · inference',
   location: 'New York, NY',
   status: 'MS Computer Engineering @ NYU · graduating May 2027',
-  intro: 'Software engineer working where models meet hardware: GPU kernels, LLM inference, and backends that stay fast at scale.',
+  intro: 'I build fast, reliable systems end to end: serverless backends for agentic AI at Amazon, bit-exact Triton kernels that make Mixtral decode up to 3.38× faster, and distributed infrastructure that doesn\'t drop a single job.',
   contact: {
     email: 'bk3170@nyu.edu',
     linkedin: 'https://linkedin.com/in/bhanujakarumuru',
