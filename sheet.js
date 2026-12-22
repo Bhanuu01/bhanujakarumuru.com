@@ -63,7 +63,28 @@
   }
   /* every section opens at the same length; long ones scroll inside. Dragging still overrides it. */
   .sheet{height:calc(100% - 32px)}
-  @media (max-width:900px){.sheet,.sheet.right,.sheet.left{height:72%}}`;
+  @media (max-width:900px){.sheet,.sheet.right,.sheet.left{height:72%}}
+  .sheet .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* Contact as a text-message thread */
+  .sheet .ch{display:flex;flex-direction:column;gap:8px;padding:2px}
+  .sheet .ch .day{align-self:center;font-size:10.5px;font-weight:600;color:var(--sh-muted);margin-bottom:2px}
+  .sheet .ch .m{max-width:82%;padding:9px 13px;border-radius:18px;font-size:14px;line-height:1.45;border:2px solid var(--sh-fg)}
+  .sheet .ch .you{align-self:flex-end;background:#5B8DD6;color:#fff;border-bottom-right-radius:5px;border-color:#22161C}
+  .sheet .ch .me{align-self:flex-start;background:var(--sh-card);color:var(--sh-fg);border-bottom-left-radius:5px}
+  .sheet .ch .qr{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+  .sheet .ch .qr>*{all:unset;cursor:pointer;border:2px solid #22161C;border-radius:16px;padding:7px 12px;font-size:12.5px;font-weight:600;background:#F5C33B;color:#1B1B22;transition:transform .15s}
+  .sheet .ch .qr>*:hover{transform:translateY(-2px)}
+  .sheet .ch .qr>*:focus-visible,.sheet .ch .in:focus-visible{outline:3px solid var(--sh-accent);outline-offset:2px}
+  .sheet .ch .qr .muted{color:inherit}
+  .sheet .ch .typing{align-self:flex-start;display:flex;gap:4px;padding:6px 8px}
+  .sheet .ch .typing i{width:7px;height:7px;border-radius:50%;background:var(--sh-muted);animation:chdot 1.2s infinite}
+  .sheet .ch .typing i:nth-child(2){animation-delay:.15s}.sheet .ch .typing i:nth-child(3){animation-delay:.3s}
+  .sheet .ch .in{all:unset;cursor:pointer;box-sizing:border-box;margin-top:8px;display:flex;gap:8px;align-items:center;border:2px solid var(--sh-fg);border-radius:22px;padding:8px 8px 8px 14px;background:var(--sh-card);font-size:13px;color:var(--sh-muted)}
+  .sheet .ch .in b{margin-left:auto;background:var(--sh-accent);color:var(--sh-bg);border-radius:50%;width:28px;height:28px;display:grid;place-items:center;flex:none}
+  .sheet .ch .pop{opacity:0;transform:translateY(8px) scale(.97);animation:chin .35s cubic-bezier(.2,.8,.2,1) forwards}
+  @keyframes chin{to{opacity:1;transform:none}}
+  @keyframes chdot{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+  @media (prefers-reduced-motion:reduce){.sheet .ch .pop{animation:none;opacity:1;transform:none}.sheet .ch .typing i{animation:none}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   const el = document.createElement('aside');
@@ -86,23 +107,33 @@
     project: id => { const p = D.projects.find(x => x.id === id); return { tag: `// project · ${kindLabel[p.kind]}`, h: p.name, html:
       `<button class="back" data-k="projects">← all projects</button><div class="muted">${p.tagline}</div>${metrics(p.metrics)}${chips(p.stack)}<ul>${p.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
       ${p.link ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener">View the code on GitHub ↗</a>` : ''}${reads(p.reads)}` }; },
-    experience: () => ({ tag: '// work', h: 'Experience', html: D.experience.map(e => `<div class="item"><div class="row"><h3>${e.org}</h3><span class="muted">${e.when}</span></div>
-      <div>${e.title}</div><div class="muted">${e.team} · ${e.where}</div>${metrics(e.metrics)}<ul>${e.bullets.map(b => `<li>${b}</li>`).join('')}</ul>${chips(e.stack)}${reads(e.reads)}</div>`).join('') +
-      `<div class="item"><div class="row"><h3>New York University</h3><span class="muted">${D.teaching.when}</span></div><div>Teaching Assistant</div><p class="muted" style="margin-top:6px">${D.teaching.short}</p><button class="back" data-k="research" style="margin:8px 0 0">All courses →</button></div>` }),
-    research: () => ({ tag: '// labs & classrooms', h: 'Research & teaching', html: D.research.map(r => `<div class="item"><div class="row"><h3>${r.org}</h3></div><div>${r.title}</div><div class="muted">${r.when} · ${r.where}</div><ul>${r.bullets.map(b => `<li>${b}</li>`).join('')}</ul></div>`).join('') +
-      `<div class="item"><div class="row"><h3>${D.teaching.title}</h3></div><div class="muted">${D.teaching.when}</div><ul>${D.teaching.courses.map(c => `<li>${c}</li>`).join('')}</ul></div>` }),
+    experience: () => ({ tag: '// work', h: 'Experience', html: `<div class="item"><div class="row"><h3>New York University</h3><span class="muted">${D.teaching.when}</span></div><div>Teaching Assistant</div><p class="muted" style="margin-top:6px">${D.teaching.short}</p><button class="back" data-k="research" style="margin:8px 0 0">All courses →</button></div>` + D.experience.map(e => `<div class="item"><div class="row"><h3>${e.org}</h3><span class="muted">${e.when}</span></div>
+      <div>${e.title}</div><div class="muted">${e.team} · ${e.where}</div>${metrics(e.metrics)}<ul>${e.bullets.map(b => `<li>${b}</li>`).join('')}</ul>${chips(e.stack)}${reads(e.reads)}</div>`).join('') }),
+    research: () => ({ tag: '// labs & classrooms', h: 'Research & teaching', html: `<div class="item"><div class="row"><h3>${D.teaching.title}</h3></div><div class="muted">${D.teaching.when}</div><ul>${D.teaching.courses.map(c => `<li>${c}</li>`).join('')}</ul></div>` + D.research.map(r => `<div class="item"><div class="row"><h3>${r.org}</h3></div><div>${r.title}</div><div class="muted">${r.when} · ${r.where}</div><ul>${r.bullets.map(b => `<li>${b}</li>`).join('')}</ul></div>`).join('') }),
     publications: () => ({ tag: `// ${D.publications.length} peer-reviewed papers`, h: 'Publications', html: D.publications.map(p => `<div class="item"><div class="row"><span class="muted">${p.venue}</span><span class="chip">${p.year}</span></div><h3 style="margin-top:6px">${p.title}</h3></div>`).join('') +
       `${D.publicationsCode ? `<a class="btn" href="${D.publicationsCode}" target="_blank" rel="noopener">Code for the dysarthria work ↗</a>` : ''}${reads(D.publicationsReads)}` }),
     skills: () => ({ tag: '// toolbox', h: 'Skills', html: D.skills.map(s => `<div class="item"><h3>${s.g}</h3>${chips(s.items)}</div>`).join('') }),
     about: () => ({ tag: '// whoami', h: D.name, html: `<p class="big" style="margin-bottom:10px">${D.role}</p><p>${D.intro}</p>${metrics(D.stats.map(s => [s.v, s.l]))}
       <div style="margin:2px 0 12px"><button class="btn" data-k="skills">My skills →</button><button class="btn" data-k="research">Research &amp; teaching →</button><button class="btn" data-k="publications">Publications →</button></div>
       ${D.education.map(e => `<div class="item"><div class="row"><h3>${e.school}</h3><span class="muted">${e.when}</span></div><div>${e.degree}${e.gpa ? ` · GPA ${e.gpa}` : ''}</div>${e.note ? `<div class="muted" style="margin-top:6px">${e.note}</div>` : ''}</div>`).join('')}` }),
-    contact: () => ({ tag: '// say hello', h: 'Contact', html: `<p style="margin-bottom:14px">${D.status}. Open to SDE, ML infrastructure and GPU / inference roles.</p>
-      <button class="btn" data-copy="${D.contact.email}">✉ ${D.contact.email} <span class="muted">copy</span></button>
-      <a class="btn" href="mailto:${D.contact.email}">Send email ↗</a><a class="btn" href="${D.contact.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="${D.contact.github}" target="_blank" rel="noopener">GitHub ↗</a>
-      <div style="margin-top:14px" class="muted">Resume</div>${D.resumePage ? `<a class="btn" href="${D.resumePage}">Read it here →</a>` : ''}${D.resumes.map(r => `<a class="btn" href="${r.href}" target="_blank">⤓ ${r.label}</a>`).join('')}
-      ${window.Pidge ? '<div style="margin-top:14px" class="muted">Feeling quirky?</div><button class="btn" data-pidge="1">🐦 Send a note by pigeon</button>' : ''}
-      <p class="muted" style="margin-top:10px">${D.location}</p>` })
+    contact: () => { const E = D.contact.email, msgs = [
+        ['you', 'hey! just walked around your city 👀'],
+        ['me', 'haha welcome! did you meet the bodega cat? 🐈'],
+        ['you', 'i did. are you open to roles?'],
+        ['me', `yes! SDE, ML infra and GPU / inference · ${D.status.split('·').pop().trim()}`],
+        ['me', 'easiest way to reach me 👇']];
+      let i = 0;
+      return { tag: '// say hello', h: 'Contact', html: `<div class="ch" role="log" aria-label="A short chat about getting in touch">
+        <div class="day">Today 9:41 · ${D.location}</div>
+        ${msgs.map(([w, t]) => `<div class="m ${w} pop" style="animation-delay:${(i++ * 0.32).toFixed(2)}s"><span class="sr">${w === 'me' ? 'Bhanuja: ' : 'You: '}</span>${t}</div>`).join('')}
+        <div class="qr pop" style="animation-delay:${(i++ * 0.32).toFixed(2)}s">
+          <a href="mailto:${E}">✉ email me</a><button data-copy="${E}">📋 <span class="muted">copy email</span></button>
+          <a href="${D.contact.linkedin}" target="_blank" rel="noopener">💼 LinkedIn</a><a href="${D.contact.github}" target="_blank" rel="noopener">🐙 GitHub</a>
+          ${D.resumePage ? `<a href="${D.resumePage}">📄 resume</a>` : ''}${D.resumes.map(r => `<a href="${r.href}" target="_blank">⤓ ${r.label}</a>`).join('')}</div>
+        <div class="typing pop" style="animation-delay:${(i++ * 0.32).toFixed(2)}s" aria-hidden="true"><i></i><i></i><i></i></div>
+        ${window.Pidge ? `<button class="in pop" style="animation-delay:${(i++ * 0.32).toFixed(2)}s" data-pidge="1">Write a note… Pidge will carry it 🐦 <b aria-hidden="true">↑</b></button>`
+                       : `<a class="in" href="mailto:${E}">Write a message… <b aria-hidden="true">↑</b></a>`}
+      </div>` }; }
   };
 
   let open = false, current = null, listeners = [], sizeListeners = [];
@@ -225,7 +256,7 @@
     if (t.dataset.pidge) return window.Pidge?.note();
     if (t.dataset.k) return Sheet.open(t.dataset.k);
     if (t.dataset.p) return Sheet.open('project:' + t.dataset.p);
-    if (t.dataset.copy) { navigator.clipboard?.writeText(t.dataset.copy); const s = t.querySelector('.muted'); if (s) { s.textContent = 'copied ✓'; setTimeout(() => s.textContent = 'copy', 1500); } }
+    if (t.dataset.copy) { navigator.clipboard?.writeText(t.dataset.copy).catch(() => {}); const s = t.querySelector('.muted'); if (s) { const o = s.dataset.o || (s.dataset.o = s.textContent); s.textContent = 'copied ✓'; setTimeout(() => s.textContent = o, 1500); } }
   });
   // keep wheel/keys inside the sheet from reaching the 3D scene
   ['wheel', 'pointerdown', 'pointermove'].forEach(ev => el.addEventListener(ev, e => e.stopPropagation()));

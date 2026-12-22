@@ -320,3 +320,10 @@ body.sheet-open .top .tr .plainlink{opacity:0;pointer-events:none}
 .top .tr .plainlink:hover{background:var(--ink);color:var(--paper)}
 .top .tr .plainlink:focus-visible{outline:3px solid var(--tomato)}
 @media (max-width:900px){.top .tr .plainlink{padding:5px 7px;font-size:10px}}
+/* landing: bigger kicker + intro for easier reading (the name keeps its size) */
+.hero{max-width:600px}
+.hero .k{font-size:14px;max-width:500px}
+.hero p{font-size:15px;line-height:1.7;max-width:490px}
+@media (min-width:901px) and (max-width:1200px){.hero{max-width:450px}.hero p{max-width:430px;font-size:14px;line-height:1.65}.hero .k{font-size:13px}}
+@media (min-width:901px) and (max-height:760px){.hero p{font-size:14px;line-height:1.62}}
+@media (max-width:900px){.hero p{font-size:14px;line-height:1.6}}
