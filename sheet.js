@@ -96,6 +96,15 @@
   .sheet .ab-q{font:italic 400 19px/1.35 var(--sh-display,serif);margin:2px 0 6px;padding-left:12px;border-left:4px solid var(--sh-accent)}
   .sheet .ab-l{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sh-accent);margin:18px 0 10px}
   .sheet .ab-l .muted{text-transform:none;letter-spacing:0;font-weight:500}
+.sheet .ab-st>div{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start;padding:11px 12px;border:1px solid var(--sh-line);border-radius:var(--sh-item-radius,12px);background:var(--sh-card);margin-bottom:8px}
+.sheet .ab-st b{font-family:var(--sh-display,'Anton',sans-serif);font-weight:var(--sh-display-w,400);font-size:21px;line-height:1.1;color:var(--sh-accent)}
+.sheet .ab-st h4{font-size:13.5px;font-weight:700;margin:0 0 2px}
+.sheet .ab-st p{font-size:12px;line-height:1.5;color:var(--sh-muted);margin:0}
+.sheet .item.xp{padding:12px 14px;margin-bottom:10px}
+.sheet .xp-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet .xp-g{margin-top:5px;font-size:13px;line-height:1.5}
+.sheet .xp .pub-more summary{margin-top:4px}
+.sheet .xp .pub-more ul{margin-top:8px}
   .sheet .ab-tl{position:relative;padding-left:26px}
   .sheet .ab-tl:before{content:"";position:absolute;left:8px;top:6px;bottom:8px;width:4px;background:var(--sh-accent);border-radius:3px}
   .sheet .ab-tl>div{position:relative;margin-bottom:13px}
@@ -121,7 +130,8 @@
 
   const chips = a => `<div class="chips">${a.map(s => `<span class="chip">${s}</span>`).join('')}</div>`;
   const metrics = m => `<div class="metrics">${m.map(([v, l]) => `<div class="metric"><b>${v}</b><span>${l}</span></div>`).join('')}</div>`;
-  const reads = r => r?.length ? `<div class="reads"><div class="muted">Read more</div>${r.map(([l, h]) => `<a class="btn" href="${h}" target="_blank" rel="noopener">${l} ↗</a>`).join('')}</div>` : '';
+  const more = h => `<details class="pub-more"><summary><span class="o">Read more ▾</span><span class="c">Show less ▴</span></summary><div style="width:100%">${h}</div></details>`;
+  const reads = r => r?.length ? `<div class="reads"><div class="muted">Write-ups</div>${r.map(([l, h]) => `<a class="btn" href="${h}" target="_blank" rel="noopener">${l} ↗</a>`).join('')}</div>` : '';
   const kindLabel = { gpu: 'GPU / kernels', backend: 'distributed systems', ml: 'ML / MLOps', research: 'research' };
 
   const R = {
@@ -131,8 +141,10 @@
     project: id => { const p = D.projects.find(x => x.id === id); return { tag: `// project · ${kindLabel[p.kind]}`, h: p.name, html:
       `<button class="back" data-k="projects">← all projects</button><div class="muted">${p.tagline}</div>${metrics(p.metrics)}${chips(p.stack)}<ul>${p.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
       ${p.link ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener">View the code on GitHub ↗</a>` : ''}${reads(p.reads)}` }; },
-    experience: () => ({ tag: '// work', h: 'Experience', html: `<div class="item"><div class="row"><h3>New York University</h3><span class="muted">${D.teaching.when}</span></div><div>Teaching Assistant</div><p class="muted" style="margin-top:6px">${D.teaching.short}</p><button class="back" data-k="research" style="margin:8px 0 0">All courses →</button></div>` + D.experience.map(e => `<div class="item"><div class="row"><h3>${e.org}</h3><span class="muted">${e.when}</span></div>
-      <div>${e.title}</div><div class="muted">${e.team} · ${e.where}</div>${metrics(e.metrics)}<ul>${e.bullets.map(b => `<li>${b}</li>`).join('')}</ul>${chips(e.stack)}</div>`).join('') + reads(D.experience.flatMap(e => e.reads || [])) }), // write-ups sit under the cards, not inside one
+    experience: () => ({ tag: '// work · latest first', h: 'Experience', html: `<div class="item xp"><div class="row"><h3>New York University</h3><span class="muted">${D.teaching.when}</span></div><div>Teaching Assistant</div><p class="xp-g">${D.teaching.short}</p>`
+      + more(`<ul>${D.teaching.courses.map(c => `<li>${c}</li>`).join('')}</ul><button class="back" data-k="research" style="margin:8px 0 0">Research &amp; teaching →</button>`) + `</div>`
+      + D.experience.map(e => `<div class="item xp"><div class="row"><h3>${e.org}</h3><span class="muted">${e.when}</span></div><div>${e.title}</div><div class="muted xp-t" title="${e.team} · ${e.where}">${e.team} · ${e.where}</div>${e.gist ? `<p class="xp-g">${e.gist}</p>` : ''}`
+      + more(`${metrics(e.metrics)}<ul>${e.bullets.map(b => `<li>${b}</li>`).join('')}</ul>${chips(e.stack)}`) + `</div>`).join('') + reads(D.experience.flatMap(e => e.reads || [])) }), // short cards so all three show at once; the detail opens under Read more
     research: () => ({ tag: '// labs & classrooms', h: 'Research & teaching', html: `<div class="item"><div class="row"><h3>${D.teaching.title}</h3></div><div class="muted">${D.teaching.when}</div><ul>${D.teaching.courses.map(c => `<li>${c}</li>`).join('')}</ul></div>` + D.research.map(r => `<div class="item"><div class="row"><h3>${r.org}</h3></div><div>${r.title}</div><div class="muted">${r.when} · ${r.where}</div><ul>${r.bullets.map(b => `<li>${b}</li>`).join('')}</ul></div>`).join('') }),
     publications: () => ({ tag: `// ${D.publications.length} peer-reviewed papers`, h: 'Publications', html: D.publications.map(p => `<div class="item"><div class="row"><span class="muted">${p.venue}</span><span class="chip">${p.year}</span></div><h3 style="margin-top:6px">${p.link ? `<a href="${p.link}" target="_blank" rel="noopener" style="color:inherit">${p.title}</a>` : p.title}</h3>`
         + (p.authors ? `<div class="muted" style="margin-top:6px;font-size:12.5px">${p.authors.map(a => a === D.name ? `<b style="color:var(--sh-fg)">${a}</b>` : a).join(', ')}</div>` : '')
@@ -143,7 +155,9 @@
       `${D.publicationsCode ? `<a class="btn" href="${D.publicationsCode}" target="_blank" rel="noopener">Code for the dysarthria work ↗</a>` : ''}${reads(D.publicationsReads)}` }),
     skills: () => ({ tag: '// toolbox', h: 'Skills', html: D.skills.map(s => `<div class="item"><h3>${s.g}</h3>${chips(s.items)}</div>`).join('') }),
     about: () => { const A = D.about; return { tag: '// whoami', h: D.name, html: `<div class="ab">
-      <p class="ab-q">“${A.quote}”</p>
+      <div class="ab-l" style="margin-top:0">What I'm strongest at</div>
+      <div class="ab-st">${A.strengths.map(([t, v, d]) => `<div><b>${v}</b><div><h4>${t}</h4><p>${d}</p></div></div>`).join('')}</div>
+      <p class="ab-q" style="margin-top:18px">“${A.quote}”</p>
       <div class="ab-l">The route so far <span class="muted">· latest stop first</span></div>
       <div class="ab-tl"><div class="here"><small>NOW</small><b>${A.now.t}</b><p>${A.now.d}</p></div>
         ${A.route.map(([w, t, d]) => `<div><small>${w}</small><b>${t}</b><p>${d}</p></div>`).join('')}</div>

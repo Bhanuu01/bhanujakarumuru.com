@@ -4,7 +4,7 @@ window.PORTFOLIO = {
   name: 'Bhanuja Karumuru',
   first: 'Bhanuja',
   role: 'Software engineer · ML systems & GPU kernels',
-  short: 'SDE · ML infra · CUDA',
+  short: 'SDE · ML systems · inference',
   location: 'New York, NY',
   status: 'MS Computer Engineering @ NYU · graduating May 2027',
   intro: 'I build fast, reliable systems end to end: serverless backends for agentic AI at Amazon, bit-exact Triton kernels that make Mixtral decode up to 3.38× faster, and distributed infrastructure that doesn\'t drop a single job.',
@@ -30,6 +30,7 @@ window.PORTFOLIO = {
     {
       id: 'amazon', org: 'Amazon', title: 'Software Development Engineer Intern', team: 'ML Infrastructure · BrandHub (Selection Monitoring)',
       where: 'Seattle, USA', when: 'Jun 2026 – Aug 2026', color: '#FF7A2F',
+      gist: 'Built the session layer of a production agentic-AI platform from zero: 1M+ sessions, P95 list latency 10s → ~1s.',
       stack: ['Java', 'AWS Lambda', 'API Gateway', 'DynamoDB', 'AWS CDK', 'Step Functions', 'Bedrock AgentCore', 'Strands SDK', 'React', 'TypeScript', 'CloudWatch'],
       metrics: [['1M+', 'session records'], ['10s → ~1s', 'P95 session-list latency'], ['3 GSIs', 'incl. a sparse index']],
       bullets: [
@@ -42,6 +43,7 @@ window.PORTFOLIO = {
     {
       id: 'salesup', org: 'Yellowlake Technologies', title: 'Software Development Engineer', team: 'SalesUp (B2B CRM) · promoted from SWE intern',
       where: 'Kolkata, India', when: 'Jul 2024 – Jul 2025', color: '#FFB547',
+      gist: 'LLM email backend and Python microservices for a 50-client CRM: +40% throughput, −25% P99 latency.',
       reads: [['How moving work off the request path cut P99 latency 25%', 'https://bhanuu01.github.io/blog/backend-p99-latency-reduction/']],
       stack: ['Python', 'Flask', 'REST', 'RAG', 'Vector search', 'Docker', 'Jenkins', 'AWS'],
       metrics: [['+40%', 'API throughput'], ['−25%', 'P99 API latency'], ['+25%', 'email engagement'], ['−30%', 'release cycle time']],
@@ -68,7 +70,7 @@ window.PORTFOLIO = {
   ],
   teaching: {
     title: 'Teaching Assistant, New York University', when: 'Sep 2026 – Present',
-    short: 'TA for graduate GPU Architecture & Programming, Multicore Processors and Operating Systems, plus two HCI courses: labs, office hours and grading.',
+    short: 'TA for graduate GPU Architecture & Programming, Multicore Processors, OS and two HCI courses.',
     courses: ['GPU Architecture & Programming (CSCI-GA.3033-025)', 'Multicore Processors (CSCI-GA.3033-034)', 'Operating Systems (CSCI-GA.2250)', 'Human-Computer Interaction (CS-GY 6543)', 'Important Developments in HCI (CS-GY 9223)']
   },
 
@@ -147,6 +149,11 @@ window.PORTFOLIO = {
 
   // About panel: the route so far, newest stop first (from the "how I got here" story on the old site)
   about: {
+    strengths: [
+      ['GPU kernels & LLM inference', '3.38×', 'faster Mixtral MoE decode on H200 with bit-exact Triton kernels; a fused CUDA attention kernel runs 1.41× PyTorch SDPA'],
+      ['Backend & distributed systems', '10s → 1s', 'P95 latency across 1M+ agent sessions at Amazon; +40% throughput and −25% P99 for a 50-client B2B CRM'],
+      ['Research & teaching', '2 papers', 'peer-reviewed speech-ML work (IEEE SPCOM, a Springer journal); TA for graduate GPU Architecture & Programming']
+    ],
     quote: 'I want to understand what the system is actually doing, not just what it looks like from the outside.',
     now: { t: 'Kernels, teaching & the job hunt', d: 'Bit-exact Triton MoE kernels on H200 · TA for GPU Architecture & Programming · open to full-time SDE, ML infra and GPU / inference roles from May 2027' },
     route: [
