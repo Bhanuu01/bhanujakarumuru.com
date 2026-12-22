@@ -331,3 +331,19 @@ html.dark .hero p{color:#F3EDE2;text-shadow:0 0 10px rgba(16,16,34,.9),0 0 2px r
 @media (min-width:901px) and (max-width:1200px){.hero{max-width:470px}.hero p{font-size:15px;max-width:460px;line-height:1.62}}
 @media (min-width:901px) and (max-height:760px){.hero p{font-size:15px;line-height:1.58}}
 @media (max-width:900px){.hero p{font-size:15px;line-height:1.55}}
+/* plain-text page: theme switch and the About pieces */
+.plain header{position:relative}
+.plain .pl-theme{all:unset;cursor:pointer;position:absolute;right:0;top:0;font:600 12.5px 'Geist Mono',monospace;padding:8px 12px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.plain .pl-theme:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.plain .pl-theme:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
+.plain .pl-theme .l,html.dark .plain .pl-theme .d{display:none}
+html.dark .plain .pl-theme .l{display:inline}
+html:not(.no3d) .plain .pl-theme{display:none}
+.plain .pl-sub{font-size:16px;margin-top:22px}
+.plain .pl-st{list-style:none;padding:0;margin:10px 0 0}
+.plain .pl-st li{display:grid;grid-template-columns:110px 1fr;gap:12px;margin:8px 0}
+.plain .pl-st b{font-family:var(--city-display);font-weight:900;font-size:20px;color:var(--tomato)}
+html.dark .plain .pl-st b{color:var(--taxi)}
+.plain .pl-quote{font-family:var(--city-display);font-style:italic;font-size:19px;line-height:1.4;padding-left:12px;border-left:4px solid var(--tomato)}
+.plain .pl-route li{margin:8px 0}
+@media (max-width:600px){.plain .pl-theme{position:static;display:inline-block;margin-bottom:14px}.plain .pl-st li{grid-template-columns:1fr;gap:2px}}
