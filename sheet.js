@@ -155,8 +155,8 @@
       `${D.publicationsCode ? `<a class="btn" href="${D.publicationsCode}" target="_blank" rel="noopener">Code for the dysarthria work ↗</a>` : ''}${reads(D.publicationsReads)}` }),
     skills: () => ({ tag: '// toolbox', h: 'Skills', html: D.skills.map(s => `<div class="item"><h3>${s.g}</h3>${chips(s.items)}</div>`).join('') }),
     about: () => { const A = D.about; return { tag: '// whoami', h: D.name, html: `<div class="ab">
-      <div class="ab-l" style="margin-top:0">What I'm strongest at</div>
-      <div class="ab-st">${A.strengths.map(([t, v, d]) => `<div><b>${v}</b><div><h4>${t}</h4><p>${d}</p></div></div>`).join('')}</div>
+      <div class="ab-l" style="margin-top:0">Areas of interest</div>
+      <div class="ab-tags">${A.interests.map(t => `<span>${t}</span>`).join('')}</div>
       <p class="ab-q" style="margin-top:18px">“${A.quote}”</p>
       <div class="ab-l">The route so far <span class="muted">· latest stop first</span></div>
       <div class="ab-tl"><div class="here"><small>NOW</small><b>${A.now.t}</b><p>${A.now.d}</p></div>

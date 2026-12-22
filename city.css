@@ -347,3 +347,4 @@ html.dark .plain .pl-st b{color:var(--taxi)}
 .plain .pl-quote{font-family:var(--city-display);font-style:italic;font-size:19px;line-height:1.4;padding-left:12px;border-left:4px solid var(--tomato)}
 .plain .pl-route li{margin:8px 0}
 @media (max-width:600px){.plain .pl-theme{position:static;display:inline-block;margin-bottom:14px}.plain .pl-st li{grid-template-columns:1fr;gap:2px}}
+.plain .pl-interests{margin-top:16px;font-size:14.5px}

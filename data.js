@@ -3,11 +3,11 @@
 window.PORTFOLIO = {
   name: 'Bhanuja Karumuru',
   first: 'Bhanuja',
-  role: 'Software engineer · ML systems & GPU kernels',
+  role: 'GPU kernels · LLM inference · backends',
   short: 'SDE · ML systems · inference',
   location: 'New York, NY',
   status: 'MS Computer Engineering @ NYU · graduating May 2027',
-  intro: 'I build fast, reliable systems end to end: serverless backends for agentic AI at Amazon, bit-exact Triton kernels that make Mixtral decode up to 3.38× faster, and distributed infrastructure that doesn\'t drop a single job.',
+  intro: 'Software engineer working where models meet hardware: GPU kernels, LLM inference, and backends that stay fast at scale.',
   contact: {
     email: 'bk3170@nyu.edu',
     linkedin: 'https://linkedin.com/in/bhanujakarumuru',
@@ -149,12 +149,8 @@ window.PORTFOLIO = {
 
   // About panel: the route so far, newest stop first (from the "how I got here" story on the old site)
   about: {
-    strengths: [
-      ['GPU kernels & LLM inference', '3.38×', 'faster Mixtral MoE decode on H200 with bit-exact Triton kernels; a fused CUDA attention kernel runs 1.41× PyTorch SDPA'],
-      ['Backend & distributed systems', '10s → 1s', 'P95 latency across 1M+ agent sessions at Amazon; +40% throughput and −25% P99 for a 50-client B2B CRM'],
-      ['Research & teaching', '2 papers', 'peer-reviewed speech-ML work (IEEE SPCOM, a Springer journal); TA for graduate GPU Architecture & Programming']
-    ],
-    quote: 'I want to understand what the system is actually doing, not just what it looks like from the outside.',
+    interests: ['GPU kernels (CUDA, Triton)', 'LLM inference & serving', 'ML infrastructure', 'Distributed systems', 'Serverless backends', 'Computer architecture', 'Speech & ML research'],
+    quote: 'I once turned down the safe offer for a startup. I still pick the harder problem, at work and on the badminton court.',
     now: { t: 'Kernels, teaching & the job hunt', d: 'Bit-exact Triton MoE kernels on H200 · TA for GPU Architecture & Programming · open to full-time SDE, ML infra and GPU / inference roles from May 2027' },
     route: [
       ['2026', 'Amazon', 'SDE intern in Seattle: serverless backends for agentic AI, P95 session-list latency 10s → 1s.'],
