@@ -100,23 +100,37 @@ window.PORTFOLIO = {
       ]
     },
     {
-      id: 'rate', name: 'Distributed Rate Limiter', kind: 'backend', color: '#A7A8F0',
-      tagline: 'Per-client quotas across instances with zero over-admission',
-      stack: ['Python', 'Redis', 'Lua', 'pytest', 'Locust'],
-      metrics: [['8K/s', 'checks per instance'], ['2.5 ms', 'p99 overhead'], ['12% → 0', 'burst over-admission']],
+      id: 'ct', name: 'ClusterTriage', kind: 'ml', color: '#FFB547', link: 'https://github.com/Bhanuu01/clustertriage',
+      tagline: 'Agents that find why GPU jobs failed or slowed, with the evidence to prove it',
+      stack: ['Python', 'LLM agents', 'vLLM', 'Qwen2.5-14B', 'Slurm', 'Kubernetes', 'Prometheus', 'Docker', 'Helm'],
+      metrics: [['97.8%', 'right cause in top 3'], ['15', 'root-cause categories'], ['0', 'unsafe actions taken'], ['~1¢', 'per incident on one GPU']],
       bullets: [
-        'Distributed rate limiting across 3 application instances with Token Bucket and Sliding Window Log algorithms, using Redis-backed shared state and atomic Lua scripts to remove race conditions.',
-        'Load-tested 500K requests from 50 concurrent clients with Locust: 8K checks/sec per instance at 2.5 ms p99 overhead and zero over-admissions, down from 12% in a non-atomic read-modify-write baseline.'
+        'Root-cause analysis for failed and slow GPU training and inference jobs on Slurm and Kubernetes clusters: incidents arrive from Slurm, Kubernetes, Alertmanager or an API.',
+        'A supervisor agent plans the investigation and sends log, metrics, configuration and knowledge specialists to gather evidence with 18 read-only tools, then names one of 15 root-cause categories citing the exact log lines and metrics.',
+        'A separate verifier re-reads the cited evidence and answers "unknown" instead of guessing, handing the incident to a person.',
+        'Proposed fixes are limited to the job in question and run only after a person approves; it runs on a self-served open model with every incident metered for time, tokens, cost and GPU energy.'
       ]
     },
     {
-      id: 'orch', name: 'Task Orchestration Platform', kind: 'backend', color: '#A7A8F0',
-      tagline: 'Microservice job processing that survives crashes',
-      stack: ['Python', 'Flask', 'PostgreSQL', 'Supabase', 'Docker', 'AWS EC2', 'GitLab CI/CD'],
-      metrics: [['10K+', 'jobs per day'], ['150/s', 'at 1.8 s p99 enqueue-to-start'], ['97%', 'injected failures auto-recovered'], ['0', 'jobs lost in crash tests']],
+      id: 'flood', name: 'FloodIQ', kind: 'ml', color: '#FFB547', link: 'https://github.com/Bhanuu01/FloodIQ',
+      tagline: 'Street-level flood replay and forecasting for New York City, in 3D',
+      stack: ['Python', 'NumPy', 'three.js', 'Leaflet', 'USGS lidar', 'NYC Open Data'],
+      metrics: [['15-day', 'street-level flood forecasts'], ['0.80', 'AUC vs. NYC flood maps'], ['83%', 'of 311 flood reports caught on the top 10% of streets'], ['4', 'NYC areas in 3D']],
       bullets: [
-        'Priority-based scheduling with at-least-once delivery, exponential-backoff retries with jitter and idempotent handlers; persistent job-state transitions and audit logging for crash recovery without duplicate side effects.',
-        'Processed 10,000+ jobs/day and load-tested to 150 jobs/sec at 1.8 s p99 enqueue-to-start; recovered 97% of injected failures and lost zero jobs in worker-crash tests; rolling deploys via GitLab CI/CD.'
+        'Pick a neighbourhood and a day: FloodIQ pulls the measured or forecast rain and runs a shallow-water flood simulation over USGS lidar terrain and real building footprints, with soil infiltration, sewer drainage, rivers and the harbour.',
+        'Plays the storm back in 3D with every building at its real height, aerial imagery, moving water and the real 311 flood reports appearing as they were filed.',
+        'A street risk model combines each street\'s 311 history, terrain and simulated depth to rank the blocks most likely to flood, and checks itself against NYC\'s stormwater flood maps and complaints from years it never saw.'
+      ]
+    },
+    {
+      id: 'face', name: 'Face Recognition', kind: 'backend', color: '#A7A8F0', link: 'https://github.com/Bhanuu01/Face_Recognition',
+      tagline: 'Team project: doorbell-style face recognition, from camera frame to alert',
+      stack: ['Python', 'FastAPI', 'Kafka', 'PostgreSQL', 'pgvector', 'Redis', 'MinIO', 'Docker'],
+      metrics: [['pgvector', 'identity matching'], ['Kafka', 'queue absorbs bursts'], ['1 alert', 'per visit']],
+      bullets: [
+        'A camera posts frames to a FastAPI ingestion service that validates them, stores them in S3-compatible storage and queues them on Kafka, so bursts of uploads never block.',
+        'A worker detects and embeds faces, matches identities in PostgreSQL with pgvector, and uses Redis voting windows and cooldowns so each visit, even with several people on video, sends one notification.',
+        'Built in stages with end-to-end tests and failure drills; the same contracts run locally on Docker and on managed cloud services.'
       ]
     },
     {
