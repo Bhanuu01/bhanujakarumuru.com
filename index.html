@@ -13,7 +13,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="city.css?v=33">
+<link rel="stylesheet" href="city.css?v=34">
 <!--ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://bhanujakarumuru.com/","mainEntity":{"@type":"Person","name":"Bhanuja Karumuru","url":"https://bhanujakarumuru.com/","jobTitle":"Software Engineer","description":"GPU kernels · LLM inference · backends","address":{"@type":"PostalAddress","addressLocality":"New York","addressRegion":"NY","addressCountry":"US"},"sameAs":["https://linkedin.com/in/bhanujakarumuru","https://github.com/Bhanuu01"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"New York University"},{"@type":"CollegeOrUniversity","name":"NIT Sikkim"}],"knowsAbout":["CUDA","Triton","GPU kernels","ML infrastructure","Distributed systems","AWS","Python","C++","Java"]}}</script><!--ld:end-->
 <script>/* no-3D safety net: show the plain-text page when WebGL is missing, the 3D fails, or it takes too long. ?plain forces it. */
 (function () {
@@ -101,12 +101,12 @@
   b.addEventListener('click', function () { var d = !h.classList.contains('dark'); h.classList.toggle('dark', d); try { localStorage.setItem('city-theme', d ? 'dark' : 'light'); } catch (e) {} });
 })();</script>
 <!--plain:end--></main>
-<script src="data.js?v=33"></script>
+<script src="data.js?v=34"></script>
 <script src="vendor/gsap/gsap.min.js"></script>
 <script src="vendor/gsap/SplitText.min.js"></script>
-<script src="sheet.js?v=33"></script>
-<script src="pidge.js?v=33"></script>
-<script src="city-fx.js?v=33"></script>
+<script src="sheet.js?v=34"></script>
+<script src="pidge.js?v=34"></script>
+<script src="city-fx.js?v=34"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -124,7 +124,12 @@ if (document.documentElement.classList.contains('no3d')) await new Promise(() =>
 gsap.registerPlugin(SplitText);
 const D = window.PORTFOLIO;
 document.getElementById('who').innerHTML = `<b>${D.name}</b> · ${D.short}`;
-document.getElementById('kick').innerHTML = `// ${D.role.toLowerCase()}<br>// ${D.location.toLowerCase()}`;
+document.getElementById('kick').innerHTML = `// ${D.role.toLowerCase()}<br>// ${D.location.toLowerCase()} · <span id="nyc-time"></span>`;
+{ // live New York time, e.g. "3:42 pm"
+  const t = document.getElementById('nyc-time'), f = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', hour12: true });
+  const tick = () => { t.textContent = f.format(new Date()).toLowerCase(); };
+  tick(); setInterval(tick, 15000);
+}
 document.getElementById('intro').textContent = D.intro + ' Every landmark on this little Manhattan skyline is something I built: click a tower, or a billboard in the square.';
 document.getElementById('intro').insertAdjacentHTML('beforeend', ' <a class="pl-link pl-in" href="?plain" title="The whole portfolio as one plain, fast page">Prefer plain text? →</a>'); // desktop: inline; phones use .pl-out under the clamped intro
 
