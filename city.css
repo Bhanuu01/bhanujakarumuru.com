@@ -293,3 +293,17 @@ html.dark .bar a.cv{box-shadow:3px 3px 0 #F5C33B}
 @media (min-width:901px){.strip{left:max(712px,calc(50% - 60px))}}
 @media (min-width:901px) and (max-width:1360px){.strip .how{display:none}.strip .keys{border-radius:16px}}
 @media (min-width:901px) and (max-width:1250px){.strip{display:none}}
+
+/* ---------- four-button row; Resume moves to a chip beside the theme button ---------- */
+.top .tr .rchip{pointer-events:auto;font-size:12px;font-weight:600;padding:8px 13px;background:var(--taxi);color:#1B1B22;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s}
+.top .tr .rchip:active{transform:translate(2px,2px);box-shadow:none}
+.top .tr .rchip:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
+html.dark .top .tr .rchip{box-shadow:3px 3px 0 #F5C33B}
+@media (max-width:900px){
+  .top .tr .rchip{font-size:11px;padding:6px 10px;box-shadow:2px 2px 0 var(--ink)}
+  html.dark .top .tr .rchip{box-shadow:2px 2px 0 #F5C33B}
+  /* four buttons fit beside Pidge, so no scroll fade; very narrow phones can still scroll */
+  .bar{right:84px;gap:5px;padding-left:12px;-webkit-mask-image:none;mask-image:none}
+  .bar button{flex:1 1 auto;text-align:center;padding:8px 6px;font-size:10.5px}
+}
+@media (max-width:370px){.bar{gap:4px;padding-left:10px}.bar button{padding:8px 5px;font-size:10px}}
