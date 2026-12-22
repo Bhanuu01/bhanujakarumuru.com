@@ -145,15 +145,37 @@ window.PORTFOLIO = {
     { g: 'Cloud & DevOps', items: ['AWS Lambda', 'API Gateway', 'Step Functions', 'CloudWatch', 'S3', 'EC2', 'CDK', 'Docker', 'Kubernetes', 'Jenkins', 'CI/CD', 'Linux', 'Git', 'pytest'] }
   ],
 
+  // About panel: the route so far, newest stop first (from the "how I got here" story on the old site)
+  about: {
+    quote: 'I want to understand what the system is actually doing, not just what it looks like from the outside.',
+    now: { t: 'Kernels, teaching & the job hunt', d: 'Bit-exact Triton MoE kernels on H200 · TA for GPU Architecture & Programming · open to full-time SDE, ML infra and GPU / inference roles from May 2027' },
+    route: [
+      ['2026', 'Amazon', 'SDE intern in Seattle: serverless backends for agentic AI, P95 session-list latency 10s → 1s.'],
+      ['2025–27', 'NYU Tandon', 'MS Computer Engineering (GPA 3.778), to go deeper on the hardware–software boundary: memory hierarchy, kernels and what the profiler really shows.'],
+      ['2024–25', 'SalesUp', 'Turned down a consulting offer for a startup: founders, clients, real budgets, and a P99 problem that turned out to be architecture, not code.'],
+      ['2020–24', 'NIT Sikkim', 'B.Tech in ECE. A year of speech research with one professor became an IEEE paper and, later, a journal article.']
+    ],
+    hackathons: [['CogniChip', 'AI-guided RTL optimization'], ['FloodIQ', 'NYC flood-risk forecasting'], ['Mirror', 'Gemini-powered fashion finder']],
+    life: [['🍜', 'trying new restaurants'], ['🍳', 'cooking'], ['🏸', 'badminton (badly)'], ['☕', 'long talks with close friends']]
+  },
   education: [
     { school: 'New York University', degree: 'MS in Computer Engineering', gpa: '3.778', where: 'New York, USA', when: 'Expected May 2027', note: 'GPU Architecture & Programming · High-Performance ML · Deep Learning · Efficient AI · Data Center & Cloud Computing · MLOps · Computer Systems & Architecture' },
     { school: 'NIT Sikkim', degree: 'B.Tech in Electronics and Communication Engineering', where: 'Sikkim, India', when: 'Dec 2020 – May 2024' }
   ],
+  publicationsIndex: 'https://dblp.org/search?q=Bhanuja%20Karumuru', // every paper, indexed on dblp
   publicationsCode: 'https://github.com/Bhanuu01/Automatic-Speech-Severity-Classification',
   publicationsReads: [['Why dysarthric speech classification is mostly a data problem', 'https://bhanuu01.github.io/blog/dysarthric-speech-classification-notes/']],
   writing: { projects: 'https://bhanuu01.github.io/projects/', blog: 'https://bhanuu01.github.io/blog/' },
   publications: [
-    { title: 'Fusion of Data Augmentation for Improved Dysarthria Severity Classification', venue: 'Springer Journal of Signal Processing Systems', year: 'Accepted 2026' },
-    { title: 'In-Domain Data Augmentation for Dysarthria Severity Classification', venue: 'IEEE SPCOM 2024 (peer-reviewed international conference)', year: '2024' }
+    { title: 'Fusion of Data Augmentation for Improved Dysarthria Severity Classification', venue: 'Journal of Signal Processing Systems (Springer)', year: '2026',
+      detail: 'Vol. 98, article 28 · published 20 Apr 2026 · open access', authors: ['Paban Sapkota', 'Bhanuja Karumuru', 'Hemant Kumar Kathania', 'Sudarsana Reddy Kadiri'],
+      link: 'https://link.springer.com/article/10.1007/s11265-026-01999-6', doi: '10.1007/s11265-026-01999-6',
+      summary: ['Public dysarthric speech data is scarce, and recording people with dysarthria is hard. This paper fuses four augmentation methods (speaking rate, pitch, formant and vocal-tract length perturbation) to train better severity classifiers despite that gap.',
+                'Starting from a neural-network baseline on MFCC features, we pick a stronger feature set, tune each augmentation on its own, then search for the best combination, in both speaker-dependent and speaker-independent setups. Fusing augmentations helps throughout: 42.86% and 12.22% relative gains on TORGO, and 18.78% and 5.29% on UA-Speech (speaker-dependent / speaker-independent).'] },
+    { title: 'In-Domain Data Augmentation to Enhance Severity Level Classification of Dysarthria from Speech', venue: 'IEEE SPCOM 2024 (peer-reviewed international conference)', year: '2024',
+      detail: 'International Conference on Signal Processing and Communications · Bangalore, India · pp. 1–5 · Jul 2024', authors: ['Bhanuja Karumuru', 'Paban Sapkota', 'Hemant Kathania'],
+      link: 'https://ieeexplore.ieee.org/document/10631597', doi: '10.1109/SPCOM60851.2024.10631597',
+      summary: ['A dysarthria severity classifier built for low-resource conditions, where little training audio exists. The baseline blends temporal, prosodic and spectral features with standard MFCCs to capture what makes dysarthric speech distinct.',
+                'On top of it we compare four augmentation methods: speaking rate, pitch, formant and vocal-tract length perturbation (VTLP). Each lowers the classification error rate, with VTLP strongest on its own, and combining them gives a 42.86% relative improvement over the baseline.'] }
   ]
 };

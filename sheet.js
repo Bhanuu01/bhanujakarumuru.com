@@ -84,7 +84,31 @@
   .sheet .ch .pop{opacity:0;transform:translateY(8px) scale(.97);animation:chin .35s cubic-bezier(.2,.8,.2,1) forwards}
   @keyframes chin{to{opacity:1;transform:none}}
   @keyframes chdot{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-4px);opacity:1}}
-  @media (prefers-reduced-motion:reduce){.sheet .ch .pop{animation:none;opacity:1;transform:none}.sheet .ch .typing i{animation:none}}`;
+  @media (prefers-reduced-motion:reduce){.sheet .ch .pop{animation:none;opacity:1;transform:none}.sheet .ch .typing i{animation:none}}
+  .sheet .pub-sum{font-size:13.5px;line-height:1.6;margin-top:10px}
+  .sheet .pub-more summary{list-style:none;cursor:pointer;display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--sh-accent);border-bottom:2px solid currentColor}
+  .sheet .pub-more summary::-webkit-details-marker{display:none}
+  .sheet .pub-more summary:focus-visible{outline:3px solid var(--sh-accent);outline-offset:2px}
+  .sheet .pub-more .c,.sheet .pub-more[open] .o{display:none}.sheet .pub-more[open] .c{display:inline}
+  .sheet .pub-more[open] summary{order:2}.sheet .pub-more[open]{display:flex;flex-direction:column;align-items:flex-start}
+  .sheet .pub-more .pub-sum{margin-top:6px}
+  /* About: quote, the route (newest first), hackathons, off the clock */
+  .sheet .ab-q{font:italic 400 19px/1.35 var(--sh-display,serif);margin:2px 0 6px;padding-left:12px;border-left:4px solid var(--sh-accent)}
+  .sheet .ab-l{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sh-accent);margin:18px 0 10px}
+  .sheet .ab-l .muted{text-transform:none;letter-spacing:0;font-weight:500}
+  .sheet .ab-tl{position:relative;padding-left:26px}
+  .sheet .ab-tl:before{content:"";position:absolute;left:8px;top:6px;bottom:8px;width:4px;background:var(--sh-accent);border-radius:3px}
+  .sheet .ab-tl>div{position:relative;margin-bottom:13px}
+  .sheet .ab-tl>div:before{content:"";position:absolute;left:-24px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--sh-bg);border:3px solid var(--sh-fg)}
+  .sheet .ab-tl>div.here:before{background:#7CFF9B;border-color:#1B1B22;box-shadow:0 0 0 4px rgba(124,255,155,.35);animation:abhere 2s infinite}
+  @keyframes abhere{50%{box-shadow:0 0 0 8px rgba(124,255,155,.08)}}
+  @media (prefers-reduced-motion:reduce){.sheet .ab-tl>div.here:before{animation:none}}
+  .sheet .ab-tl small{font-size:10.5px;font-weight:700;color:var(--sh-muted);letter-spacing:.04em}
+  .sheet .ab-tl b{display:block;font-size:14.5px;margin-top:1px}.sheet .ab-tl p{font-size:12.5px;line-height:1.5;color:var(--sh-muted);margin-top:2px}
+  .sheet .ab-hk{display:flex;flex-direction:column;gap:7px}
+  .sheet .ab-hk div{display:flex;justify-content:space-between;gap:10px;font-size:13px;border-bottom:1.5px dashed var(--sh-line);padding-bottom:6px}
+  .sheet .ab-hk .muted{text-align:right}
+  .sheet .ab-tags{display:flex;flex-wrap:wrap;gap:6px}.sheet .ab-tags span{font-size:12.5px;padding:5px 10px;border-radius:20px;background:var(--sh-chip);border:1.5px solid var(--sh-line)}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   const el = document.createElement('aside');
@@ -108,14 +132,25 @@
       `<button class="back" data-k="projects">← all projects</button><div class="muted">${p.tagline}</div>${metrics(p.metrics)}${chips(p.stack)}<ul>${p.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
       ${p.link ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener">View the code on GitHub ↗</a>` : ''}${reads(p.reads)}` }; },
     experience: () => ({ tag: '// work', h: 'Experience', html: `<div class="item"><div class="row"><h3>New York University</h3><span class="muted">${D.teaching.when}</span></div><div>Teaching Assistant</div><p class="muted" style="margin-top:6px">${D.teaching.short}</p><button class="back" data-k="research" style="margin:8px 0 0">All courses →</button></div>` + D.experience.map(e => `<div class="item"><div class="row"><h3>${e.org}</h3><span class="muted">${e.when}</span></div>
-      <div>${e.title}</div><div class="muted">${e.team} · ${e.where}</div>${metrics(e.metrics)}<ul>${e.bullets.map(b => `<li>${b}</li>`).join('')}</ul>${chips(e.stack)}${reads(e.reads)}</div>`).join('') }),
+      <div>${e.title}</div><div class="muted">${e.team} · ${e.where}</div>${metrics(e.metrics)}<ul>${e.bullets.map(b => `<li>${b}</li>`).join('')}</ul>${chips(e.stack)}</div>`).join('') + reads(D.experience.flatMap(e => e.reads || [])) }), // write-ups sit under the cards, not inside one
     research: () => ({ tag: '// labs & classrooms', h: 'Research & teaching', html: `<div class="item"><div class="row"><h3>${D.teaching.title}</h3></div><div class="muted">${D.teaching.when}</div><ul>${D.teaching.courses.map(c => `<li>${c}</li>`).join('')}</ul></div>` + D.research.map(r => `<div class="item"><div class="row"><h3>${r.org}</h3></div><div>${r.title}</div><div class="muted">${r.when} · ${r.where}</div><ul>${r.bullets.map(b => `<li>${b}</li>`).join('')}</ul></div>`).join('') }),
-    publications: () => ({ tag: `// ${D.publications.length} peer-reviewed papers`, h: 'Publications', html: D.publications.map(p => `<div class="item"><div class="row"><span class="muted">${p.venue}</span><span class="chip">${p.year}</span></div><h3 style="margin-top:6px">${p.title}</h3></div>`).join('') +
+    publications: () => ({ tag: `// ${D.publications.length} peer-reviewed papers`, h: 'Publications', html: D.publications.map(p => `<div class="item"><div class="row"><span class="muted">${p.venue}</span><span class="chip">${p.year}</span></div><h3 style="margin-top:6px">${p.link ? `<a href="${p.link}" target="_blank" rel="noopener" style="color:inherit">${p.title}</a>` : p.title}</h3>`
+        + (p.authors ? `<div class="muted" style="margin-top:6px;font-size:12.5px">${p.authors.map(a => a === D.name ? `<b style="color:var(--sh-fg)">${a}</b>` : a).join(', ')}</div>` : '')
+        + (p.detail ? `<div class="muted" style="margin-top:4px;font-size:12.5px">${p.detail}</div>` : '')
+        + (p.summary ? `<p class="pub-sum">${p.summary[0]}</p><details class="pub-more"><summary><span class="o">Read more ▾</span><span class="c">Show less ▴</span></summary><p class="pub-sum">${p.summary[1]}</p></details>` : '')
+        + (p.link ? `<a class="back" href="${p.link}" target="_blank" rel="noopener" style="margin:8px 0 0">Read the paper ↗</a>` : '') + `</div>`).join('') +
+      `${D.publicationsIndex ? `<a class="btn" href="${D.publicationsIndex}" target="_blank" rel="noopener">All papers on dblp ↗</a>` : ''}` +
       `${D.publicationsCode ? `<a class="btn" href="${D.publicationsCode}" target="_blank" rel="noopener">Code for the dysarthria work ↗</a>` : ''}${reads(D.publicationsReads)}` }),
     skills: () => ({ tag: '// toolbox', h: 'Skills', html: D.skills.map(s => `<div class="item"><h3>${s.g}</h3>${chips(s.items)}</div>`).join('') }),
-    about: () => ({ tag: '// whoami', h: D.name, html: `<p class="big" style="margin-bottom:10px">${D.role}</p><p>${D.intro}</p>${metrics(D.stats.map(s => [s.v, s.l]))}
-      <div style="margin:2px 0 12px"><button class="btn" data-k="skills">My skills →</button><button class="btn" data-k="research">Research &amp; teaching →</button><button class="btn" data-k="publications">Publications →</button></div>
-      ${D.education.map(e => `<div class="item"><div class="row"><h3>${e.school}</h3><span class="muted">${e.when}</span></div><div>${e.degree}${e.gpa ? ` · GPA ${e.gpa}` : ''}</div>${e.note ? `<div class="muted" style="margin-top:6px">${e.note}</div>` : ''}</div>`).join('')}` }),
+    about: () => { const A = D.about; return { tag: '// whoami', h: D.name, html: `<div class="ab">
+      <p class="ab-q">“${A.quote}”</p>
+      <div class="ab-l">The route so far <span class="muted">· latest stop first</span></div>
+      <div class="ab-tl"><div class="here"><small>NOW</small><b>${A.now.t}</b><p>${A.now.d}</p></div>
+        ${A.route.map(([w, t, d]) => `<div><small>${w}</small><b>${t}</b><p>${d}</p></div>`).join('')}</div>
+      <div class="ab-l">Hackathons, 2026</div><div class="ab-hk">${A.hackathons.map(([n, d]) => `<div><b>${n}</b><span class="muted">${d}</span></div>`).join('')}</div>
+      <div class="ab-l">Off the clock</div><div class="ab-tags">${A.life.map(([e, t]) => `<span>${e} ${t}</span>`).join('')}</div>
+      <div style="margin:16px 0 4px"><button class="btn" data-k="skills">My skills →</button><button class="btn" data-k="research">Research &amp; teaching →</button><button class="btn" data-k="publications">Publications →</button></div>
+    </div>` }; },
     contact: () => { const E = D.contact.email, msgs = [
         ['you', 'hey! just walked around your city 👀'],
         ['me', 'haha welcome! did you meet the bodega cat? 🐈'],

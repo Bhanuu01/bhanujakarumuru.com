@@ -128,6 +128,8 @@ mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;f
 .pub li:first-child{border-top:0;padding-top:0}
 .pub .t{font:400 18px/1.35 var(--serif)}
 .pub .v{font:12.5px var(--mono);color:var(--muted);margin-top:4px}
+.pub .t a{color:inherit;text-decoration:underline;text-decoration-color:var(--taxi);text-underline-offset:3px}
+.pub .a{font:13.5px var(--sans);color:var(--muted);margin-top:4px}.pub .a b{color:var(--ink);font-weight:700}
 
 .foot{margin-top:40px;padding-top:18px;border-top:2px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font:12px var(--mono);color:var(--muted)}
 
@@ -186,8 +188,8 @@ const edu = (course) => [
   { h: 'B.Tech in Electronics &amp; Communication Engineering', org: '<b>National Institute of Technology Sikkim</b>', when: 'Dec 2020 – May 2024', where: 'Sikkim, India' },
 ];
 const pubs = [
-  { t: 'Fusion of Data Augmentation for Improved Dysarthria Severity Classification', v: 'Springer Journal of Signal Processing Systems · accepted 2026' },
-  { t: 'In-Domain Data Augmentation for Dysarthria Severity Classification', v: 'IEEE SPCOM 2024 · peer-reviewed international conference' },
+  { t: 'Fusion of Data Augmentation for Improved Dysarthria Severity Classification', v: 'Journal of Signal Processing Systems (Springer) · vol. 98, art. 28 · 2026 · open access', a: 'P. Sapkota, <b>B. Karumuru</b>, H. K. Kathania, S. R. Kadiri', href: 'https://link.springer.com/article/10.1007/s11265-026-01999-6' },
+  { t: 'In-Domain Data Augmentation to Enhance Severity Level Classification of Dysarthria from Speech', v: 'IEEE SPCOM 2024 · Bangalore, India · pp. 1–5 · peer-reviewed international conference', a: '<b>B. Karumuru</b>, P. Sapkota, H. Kathania', href: 'https://ieeexplore.ieee.org/document/10631597' },
 ];
 const lsl = { h: 'Graduate Research Contributor', org: '<b>Secure Systems Lab</b>, New York University', when: 'Sep 2025 – May 2026', where: 'New York, USA',
   b: ['Engineered kernel-level isolation and hypervisor-level privilege controls for LIND, a Linux security framework, reducing cross-VM attack surfaces in multi-tenant GPU training; implemented namespace confinement and sandboxing primitives in C.'] };
@@ -297,7 +299,7 @@ function render(v) {
   const body = SECTIONS.map(([k, label]) => {
     let inner;
     if (k === 'skills') inner = `<dl class="sk">${r.skills.map(([a, b]) => `<dt>${a}</dt><dd>${b.split(/,\s(?![^()]*\))/).map(s => `<span>${s}</span>`).join('')}</dd>`).join('')}</dl>`;
-    else if (k === 'pubs') inner = `<ul class="pub">${pubs.map(p => `<li><div class="t">${p.t}</div><div class="v">${p.v}</div></li>`).join('')}</ul>`;
+    else if (k === 'pubs') inner = `<ul class="pub">${pubs.map(p => `<li><div class="t">${p.href ? `<a href="${p.href}" target="_blank" rel="noopener">${p.t}</a>` : p.t}</div>${p.a ? `<div class="a">${p.a}</div>` : ''}<div class="v">${p.v}</div></li>`).join('')}</ul><a class="lnk" style="display:inline-block;font:600 12px var(--mono);margin-top:6px;text-decoration:none;border-bottom:2px solid var(--taxi)" href="https://dblp.org/search?q=Bhanuja%20Karumuru" target="_blank" rel="noopener">All papers on dblp ↗</a>`;
     else inner = r[k].map(item).join('');
     return `<section id="${k}"><h2>${label}</h2>${inner}</section>`;
   }).join('');
