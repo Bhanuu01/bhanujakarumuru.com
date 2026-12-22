@@ -149,8 +149,8 @@ window.PORTFOLIO = {
 
   // About panel: the route so far, newest stop first (from the "how I got here" story on the old site)
   about: {
-    interests: ['GPU kernels (CUDA, Triton)', 'LLM inference & serving', 'ML infrastructure', 'Distributed systems', 'Serverless backends', 'Computer architecture', 'Speech & ML research'],
-    quote: 'I once turned down the safe offer for a startup. I still pick the harder problem, at work and on the badminton court.',
+    interests: ['LLM inference & serving', 'ML infrastructure', 'Distributed systems', 'Serverless backends'],
+    quote: 'I walked away from a comfortable path once to chase a harder one. Turns out that\'s where I do my best work.',
     now: { t: 'Kernels, teaching & the job hunt', d: 'Bit-exact Triton MoE kernels on H200 · TA for GPU Architecture & Programming · open to full-time SDE, ML infra and GPU / inference roles from May 2027' },
     route: [
       ['2026', 'Amazon', 'SDE intern in Seattle: serverless backends for agentic AI, P95 session-list latency 10s → 1s.'],
