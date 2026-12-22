@@ -6,7 +6,7 @@
 <title>Resume · Bhanuja Karumuru</title>
 <meta name="description" content="Resume of Bhanuja Karumuru, software engineer in New York: backend and distributed systems, ML infrastructure and GPU kernels. Read it here or download the PDF.">
 <link rel="canonical" href="https://bhanujakarumuru.com/resume.html">
-<meta name="theme-color" content="#F8E6CC">
+<meta name="theme-color" content="#EBC3A0">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Resume · Bhanuja Karumuru">
 <meta property="og:description" content="Software engineer: backend and distributed systems, ML infrastructure and GPU kernels.">
@@ -26,13 +26,15 @@
 </script>
 <style>
 :root{
-  --ink:#1B1B22; --taxi:#F5C33B; --tomato:#E0533D; --paper:#FFFBF3; --muted:#59544D; --line:#E8DCC6; --chip:#F4E9D3;
-  --bg: linear-gradient(180deg,#6F8FC9 0%,#B9A6D0 34%,#F2B38F 70%,#F8E6CC 100%);
-  --bar:#FFF8EC; --btn:#FFF8EC; --shadow:#1B1B22; --mark:rgba(245,195,59,.45); --accent:#C8412C;
+  /* light: "Ember sunset", same as the city */
+  --ink:#22161C; --taxi:#F5C33B; --tomato:#B23A2A; --paper:#F7EBDD; --muted:#59544D; --line:#D6BBA2; --chip:#E3CBB4;
+  --bg: linear-gradient(180deg,#5B3F7A 0%,#9A5A7E 34%,#D9876A 70%,#EBC3A0 100%);
+  --bar:#EEDCC8; --btn:#EEDCC8; --shadow:#22161C; --mark:rgba(245,195,59,.5); --accent:#B23A2A;
   --serif:'DM Serif Display',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --mono:'Geist Mono',ui-monospace,monospace;
   --ease:cubic-bezier(.22,1,.36,1);
 }
 html.dark{
+  --tomato:#E0533D;
   --ink:#F1EBDF; --paper:#17181F; --muted:#B3AC9F; --line:#33343F; --chip:#272834;
   --bg: radial-gradient(120% 80% at 80% 0%,#3A2F5C 0%,#26234A 40%,#1C1B33 75%);
   --bar:#17181F; --btn:#17181F; --shadow:#F5C33B; --mark:rgba(245,195,59,.22); --accent:#F5C33B;
@@ -75,7 +77,8 @@ html.dark .btn .i-moon{display:none}
 .rail a{font:500 13px var(--mono);text-decoration:none;padding:7px 12px;border-left:2px solid color-mix(in srgb,var(--ink) 25%,transparent);transition:border-color .2s,background .2s}
 .rail a:hover{border-left-color:var(--ink)}
 .rail a.on{border-left:4px solid var(--taxi);padding-left:10px;font-weight:600;background:color-mix(in srgb,var(--bar) 55%,transparent)}
-html:not(.dark) .rail{color:#1B1B22}
+html:not(.dark) .rail{color:var(--ink);background:var(--bar);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--shadow);padding:14px 10px 10px;border-radius:4px} /* a sand card, so the links read on the deep purple sky */
+html:not(.dark) .rail .lbl{padding-left:2px}
 
 /* ---------- the sheet ---------- */
 .sheet{background:var(--paper);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--shadow);padding:56px 64px 60px;border-radius:4px;
@@ -149,7 +152,7 @@ mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;f
   body{background:#fff}
   .bar,.rail,.foot{display:none}
   .wrap{display:block;padding:0}
-  .sheet{border:0;box-shadow:none;padding:0}
+  .sheet{border:0;box-shadow:none;padding:0;background:#fff}
 }
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .sheet{transition:none} }
 </style>
