@@ -189,7 +189,7 @@
 
   // ---------- size: remembered per visitor; desktop has width + height, phones only height ----------
   const phone = () => innerWidth <= 900;
-  const KEY = 'sheet-size';
+  const KEY = 'sheet-size-v2'; // v2: old saved widths predate the fit-all-tabs default
   let size = {}; try { size = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(size)); } catch (e) {} };
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -202,7 +202,10 @@
     const L = lim();
     if (phone()) { el.style.width = ''; el.style.height = size.hp != null ? clamp(size.hp * innerHeight, ...L.h) + 'px' : ''; }
     else {
-      el.style.width = size.w != null ? clamp(size.w, ...L.w) + 'px' : '';
+      // first open: just wide enough for every tab on one row (only while that leaves the city at least half the window); a width the visitor dragged to wins
+      const tabsW = () => { const b = [...$nav.children]; if (!b.length || !b[0].offsetWidth) return 0; const cs = getComputedStyle($nav); return b.reduce((s, x) => s + x.offsetWidth, 0) + (b.length - 1) * (parseFloat(cs.columnGap) || 6) + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 4; };
+      const fit = Math.ceil(tabsW());
+      el.style.width = size.w != null ? clamp(size.w, ...L.w) + 'px' : fit && fit <= innerWidth * 0.5 ? Math.max(460, fit) + 'px' : '';
       el.style.height = size.h != null ? clamp(size.h, ...L.h) + 'px' : '';
     }
     emitResize();

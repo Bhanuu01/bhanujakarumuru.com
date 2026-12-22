@@ -13,7 +13,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="city.css?v=32">
+<link rel="stylesheet" href="city.css?v=33">
 <!--ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://bhanujakarumuru.com/","mainEntity":{"@type":"Person","name":"Bhanuja Karumuru","url":"https://bhanujakarumuru.com/","jobTitle":"Software Engineer","description":"GPU kernels · LLM inference · backends","address":{"@type":"PostalAddress","addressLocality":"New York","addressRegion":"NY","addressCountry":"US"},"sameAs":["https://linkedin.com/in/bhanujakarumuru","https://github.com/Bhanuu01"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"New York University"},{"@type":"CollegeOrUniversity","name":"NIT Sikkim"}],"knowsAbout":["CUDA","Triton","GPU kernels","ML infrastructure","Distributed systems","AWS","Python","C++","Java"]}}</script><!--ld:end-->
 <script>/* no-3D safety net: show the plain-text page when WebGL is missing, the 3D fails, or it takes too long. ?plain forces it. */
 (function () {
@@ -101,12 +101,12 @@
   b.addEventListener('click', function () { var d = !h.classList.contains('dark'); h.classList.toggle('dark', d); try { localStorage.setItem('city-theme', d ? 'dark' : 'light'); } catch (e) {} });
 })();</script>
 <!--plain:end--></main>
-<script src="data.js?v=32"></script>
+<script src="data.js?v=33"></script>
 <script src="vendor/gsap/gsap.min.js"></script>
 <script src="vendor/gsap/SplitText.min.js"></script>
-<script src="sheet.js?v=32"></script>
-<script src="pidge.js?v=32"></script>
-<script src="city-fx.js?v=32"></script>
+<script src="sheet.js?v=33"></script>
+<script src="pidge.js?v=33"></script>
+<script src="city-fx.js?v=33"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -1990,7 +1990,7 @@ const boardPts = (b, m = 1.05) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, 
 const _fc = new THREE.PerspectiveCamera();
 function fitDist(tgt, az, el, pts) {
   _fc.copy(camera); const o = VO_OPEN(); _fc.setViewOffset(innerWidth, innerHeight, o.x * innerWidth, o.y * innerHeight, innerWidth, innerHeight);
-  const panelL = innerWidth > 900 ? innerWidth - 16 - Math.min(460, innerWidth - 32) : innerWidth, xMax = panelL / innerWidth * 2 - 1 - .06;
+  const panelL = innerWidth > 900 ? innerWidth - 16 - Math.min(window.Sheet?.el.offsetWidth || 460, innerWidth - 32) : innerWidth, xMax = panelL / innerWidth * 2 - 1 - .06;
   const ok = d => { _fc.position.copy(orbitAt(tgt, d, az, el)); _fc.lookAt(tgt); _fc.updateMatrixWorld(); return pts.every(p => { const v = p.clone().project(_fc); return v.x > -.92 && v.x < xMax && v.y > -.82 && v.y < .74; }); };
   let lo = 15, hi = 320; for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2; if (ok(m)) hi = m; else lo = m; }
   return hi;
