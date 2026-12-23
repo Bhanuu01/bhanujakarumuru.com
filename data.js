@@ -7,7 +7,7 @@ window.PORTFOLIO = {
   short: 'SDE · ML systems · inference',
   location: 'New York, NY',
   status: 'MS Computer Engineering @ NYU · graduating May 2027',
-  intro: 'I build fast, reliable systems end to end: serverless backends for agentic AI at Amazon with 1M+ sessions in production, bit-exact Triton kernels that make Mixtral decode up to 3.38× faster, and distributed infrastructure that doesn\'t drop a single job.',
+  intro: 'I build fast, reliable systems end to end: serverless backends for agentic AI at Amazon with 1M+ sessions in production, bit-exact Triton kernels that make MoE decoding up to 4.9× faster, and distributed infrastructure that doesn\'t drop a single job.',
   contact: {
     email: 'bk3170@nyu.edu',
     linkedin: 'https://linkedin.com/in/bhanujakarumuru',
@@ -20,10 +20,10 @@ window.PORTFOLIO = {
   ],
   resumePage: 'resume.html', // the readable web version; the PDFs above are the downloads
   stats: [
-    { v: '3.38×', l: 'faster MoE decode vs. stock' },
+    { v: '4.9×', l: 'faster MoE decode vs. stock' },
     { v: '10s → 1s', l: 'P95 session-list latency at Amazon' },
     { v: '1M+', l: 'agent sessions managed' },
-    { v: '0', l: 'bits differ in 72,640 stress cases' }
+    { v: '0', l: 'bits differ in 3.7M sampled tokens' }
   ],
 
   experience: [
@@ -77,14 +77,14 @@ window.PORTFOLIO = {
   projects: [
     {
       id: 'moe', name: 'MoEHotspot', kind: 'gpu', color: '#FF7A2F',
-      tagline: 'Bit-exact Triton MoE kernels for Mixtral-8x7B on H200',
-      stack: ['Triton', 'PyTorch', 'CUDA Graphs', 'BF16'],
-      metrics: [['1.31–3.38×', 'faster decode per token'], ['12–47%', 'less energy'], ['84–85%', 'of HBM peak'], ['0 / 72,640', 'cases differ in any bit']],
+      link: 'https://github.com/Bhanuu01/MoEHotspot',
+      tagline: 'Bit-exact Triton MoE kernels for Mixtral, Qwen3 and OLMoE on H200',
+      stack: ['Triton', 'PyTorch', 'Hugging Face Transformers', 'CUDA Graphs', 'BF16'],
+      metrics: [['up to 4.9×', 'faster decode vs. stock'], ['0 / 3.7M', 'sampled tokens differ in any bit'], ['3', 'MoE models: Mixtral, Qwen3, OLMoE'], ['0.26–0.84×', 'energy per token']],
       bullets: [
-        'Drop-in, bit-exact Triton replacement for Hugging Face\'s Mixtral MoE layer with a row-count dispatcher: fused per-route kernels (1–2 rows), expert-grouped gate+up+SwiGLU and down+combine kernels on a tile-parallel grid (3–128 rows), and CUDA-graph decode.',
-        'Kept every output bit-identical by reproducing stock BF16 and SiLU rounding points and using an order-independent FP32 atomic top-2 combine; swept 1,400+ launch configs (all bitwise equal) and built an analytical H200 cost model to find the Triton-vs-stock crossover.',
-        'Profiled per-stage kernel time and replaced an O(n²) all-pairs route sort (11–13% of each call at batch 96–128) with a stable counting sort.',
-        'Decode is 1.31–3.38× faster than stock (batch 1–128), streaming expert weights at 84–85% of HBM peak vs. 42–52%; vLLM\'s fused MoE kernel takes 2–8% longer at batch 1–32.'
+        'Makes Mixture-of-Experts models in Hugging Face Transformers give the same bits whether a sequence is decoded token by token (the RL sampler) or scored in one pass (the trainer).',
+        'Traced the mismatch to two operations whose arithmetic changes with batch shape, the attention projections and RMSNorm, and replaced them: 0 of 3.7 million sampled tokens differ across Mixtral-8x7B, Qwen3-30B-A3B and OLMoE-1B-7B on an H200, with smaller tests passing on H100, B200, A100 and L40S.',
+        'Triton expert kernels with CUDA-graph decoding run 1.54–2.63× faster than the fastest stock generate() on Mixtral, 1.94–4.58× on Qwen3 and 2.03–4.93× on OLMoE (H200), using 0.26–0.84× the energy per token with the folded KV cache.'
       ]
     },
     {
